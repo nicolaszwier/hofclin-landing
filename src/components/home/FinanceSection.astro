@@ -8,25 +8,24 @@ import CostCalcMock from "../mockups/CostCalcMock.astro";
 const flow = ["Orçamento aceito", "Venda", "Parcelas", "Caixa"];
 
 const points = [
-  "Venda gerada a partir do orçamento aceito ou do atendimento, sem digitar de novo",
   "Atendimento realizado sem venda fica sinalizado, e o fechamento do dia mostra quantos tiveram venda",
-  "Parcelas no PIX, boleto ou cartão, com a taxa da maquininha descontada e o recebimento na data em que o dinheiro entrou",
-  "A receber, a pagar e caixa, com despesas por categoria",
-  "Lista de inadimplentes com mensagem de cobrança pronta para o WhatsApp",
+  "Parcelas no PIX, boleto ou cartão, com a taxa da maquininha já descontada",
+  "Contas a receber e a pagar, caixa e despesas por categoria",
+  "Lista de inadimplentes com mensagem de cobrança pronta para enviar pelo WhatsApp",
   "Calculadora de custos com insumos, custos fixos, taxa da maquininha e margem",
 ];
 ---
 
-<section class="py-20 md:py-32" aria-labelledby="financeiro-titulo">
+<section class="border-t border-hairline py-20 md:py-32" aria-labelledby="financeiro-titulo">
   <div class="container-page grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
     <div class="flex flex-col gap-6">
-      <h2 id="financeiro-titulo" class="text-heading text-balance">O financeiro da clínica, junto do atendimento</h2>
+      <h2 id="financeiro-titulo" class="text-heading text-balance">Financeiro ligado ao orçamento e ao atendimento</h2>
       <p class="flex items-center gap-2 text-[15px] text-charcoal">
         <span class="chip bg-ink px-3 py-1 text-xs text-white">Pro</span> Incluído no plano Pro
       </p>
       <p class="text-lg text-pretty text-charcoal">
-        O que foi orçado vira venda, a venda vira parcelas e as parcelas caem no caixa. Sem digitar duas vezes e sem
-        planilha paralela.
+        A venda é gerada a partir do orçamento aceito ou do atendimento, sem digitar os itens de novo. Cada parcela entra
+        no caixa na data em que o dinheiro chegou.
       </p>
       <ol class="flex flex-wrap items-center gap-x-2 gap-y-3" aria-label="Do orçamento ao caixa">
         {

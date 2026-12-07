@@ -31,15 +31,15 @@ const features: { id: string; icon: IconName; label: string; title: string; text
     id: "orcamentos",
     icon: "receipt",
     label: "Orçamentos",
-    title: "Orçamento que sai do plano e chega pelo WhatsApp",
-    text: "Selecione os tratamentos planejados e o orçamento já vem com o dente ou a região de cada item. O paciente abre o link no celular e você vê quando ele abriu.",
+    title: "Orçamento montado a partir do plano de tratamento",
+    text: "Selecione os tratamentos planejados e o orçamento já vem com o dente ou a região de cada item. Você manda o link pelo WhatsApp, o paciente abre no celular e você vê quando ele abriu. Também dá para gerar o PDF.",
     mock: "quote",
   },
   {
     id: "retornos",
     icon: "chart",
     label: "Retornos e pendências",
-    title: "Quem precisa voltar, sem planilha",
+    title: "Lista de pacientes com retorno vencido",
     text: "Você define o intervalo de retorno de cada procedimento. Quando ele vence e o paciente não tem horário marcado, o nome entra na lista, junto dos tratamentos planejados sem agenda e dos aniversariantes da semana.",
     mock: "insights",
   },
@@ -51,8 +51,8 @@ const features: { id: string; icon: IconName; label: string; title: string; text
     <div class="lg:sticky lg:top-32 lg:self-start">
       <SectionHeading
         id="recursos-titulo"
-        title="Do primeiro horário ao retorno"
-        subtitle="Cada etapa alimenta a próxima: a anamnese assinada fica no prontuário, o plano vira orçamento e o retorno aparece quando vence."
+        title="O que a recepção e o dentista usam todo dia"
+        subtitle="A anamnese assinada fica no prontuário, o tratamento planejado vira orçamento e o paciente com retorno vencido entra numa lista."
       />
       <ol class="mt-10 hidden border-t border-hairline lg:block">
         {

@@ -19,7 +19,7 @@ _Avoid_: lead — in Hofclin, **Lead** is a patient pre-registration (`odonto-we
 ### Attribution
 
 **Attribution**:
-The record of where a Prospect came from — UTM parameters and ad-platform click IDs (`gclid`, `gbraid`, `wbraid`, `fbclid`, `ttclid`) captured on the landing and handed to the app at signup, so the API can store it on the clinic. Holds two touches: the **first touch** (the visit that first brought the Prospect) and the **last non-direct touch** (the most recent campaign or referral before signup). Conversions reach ad platforms from the API, never from pixels inside the app; each platform receives its own click ID.
+The record of where a Prospect came from — UTM parameters and ad-platform click IDs (`gclid`, `gbraid`, `wbraid`, `fbclid`, `ttclid`, `oppref`) captured on the landing and handed to the app at signup, so the API can store it on the clinic. Holds two touches: the **first touch** (the visit that first brought the Prospect) and the **last non-direct touch** (the most recent campaign or referral before signup). Conversions reach ad platforms from the API, never from pixels inside the app; each platform receives its own click ID.
 _Avoid_: putting ad pixels in the clinical app; keeping only one touch; letting a direct visit overwrite the last campaign touch
 
 **Consent** (UI: preferências de cookies):

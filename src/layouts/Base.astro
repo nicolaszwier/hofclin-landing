@@ -127,7 +127,11 @@ const structuredData = { "@context": "https://schema.org", "@graph": [organizati
 
       const consent = readConsent();
       recordVisit(consent);
-      if (consent) applyConsent(consent);
+      if (consent) {
+        applyConsent(consent);
+        // Tag cookies (`_ga`, `_fbp`, `__obref`…) appear only after GTM loads; sample them again.
+        syncAttributionConsent(consent);
+      }
       onConsentChange(syncAttributionConsent);
       initCtaTracking();
       initWhatsAppLinks();

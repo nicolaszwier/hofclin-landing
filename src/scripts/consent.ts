@@ -52,7 +52,14 @@ export function saveConsent(choice: { analytics: boolean; marketing: boolean }):
   if (revokedAnalytics) deleteCookiesByPrefix(ANALYTICS_COOKIE_PREFIXES);
   if (revokedMarketing) deleteCookiesByPrefix(MARKETING_COOKIE_PREFIXES);
 
+  // A grant made after GTM loaded misses the page's All Pages event, so tags gated on that
+  // category would never fire on this visit. The GTM container re-fires them on these events.
+  const gtmWasLoaded = window.__hofGtmLoaded === true;
   applyConsent(state);
+  if (gtmWasLoaded) {
+    if (state.analytics && previous?.analytics !== true) window.dataLayer.push({ event: "consent_analytics_granted" });
+    if (state.marketing && previous?.marketing !== true) window.dataLayer.push({ event: "consent_marketing_granted" });
+  }
   window.dispatchEvent(new CustomEvent<ConsentState>(CONSENT_EVENT, { detail: state }));
 
   // Tags already running cannot be unloaded; a reload is the only honest revocation.

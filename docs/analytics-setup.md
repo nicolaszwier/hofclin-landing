@@ -7,7 +7,8 @@ The landing only does two things for analytics: it records **Attribution** in th
 1. `<head>` sets Consent Mode v2 defaults: `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` all **denied**.
 2. GTM (`site.analytics.gtmId`) is **not requested** until the visitor grants Analytics or Marketing. This is Consent Mode *basic*: no cookieless pings before consent.
 3. On a grant, the page sends `gtag('consent', 'update', …)` (Analytics → `analytics_storage`; Marketing → the three `ad_*` signals) and then loads GTM.
-4. Revoking deletes the category's cookies and reloads the page.
+4. A category granted later on a page where GTM is already running (e.g. Marketing after Analytics) pushes `consent_analytics_granted` or `consent_marketing_granted`; the base tags of that category also fire on it, since the page's All Pages event has passed.
+5. Revoking deletes the category's cookies and reloads the page.
 
 So inside GTM, **every tag must require its consent type** (Tag → Advanced settings → Consent settings → "Require additional consent"):
 

@@ -28,7 +28,8 @@
           }
         ],
         "firingTriggerId": [
-          "2147479553"
+          "2147479553",
+          "36"
         ],
         "blockingTriggerId": [
           "20"
@@ -470,7 +471,8 @@
           }
         ],
         "firingTriggerId": [
-          "2147479553"
+          "2147479553",
+          "37"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
@@ -506,7 +508,8 @@
           }
         ],
         "firingTriggerId": [
-          "2147479553"
+          "2147479553",
+          "36"
         ],
         "blockingTriggerId": [
           "21"
@@ -544,7 +547,8 @@
           }
         ],
         "firingTriggerId": [
-          "2147479553"
+          "2147479553",
+          "37"
         ],
         "blockingTriggerId": [
           "22"
@@ -621,7 +625,8 @@
           }
         ],
         "firingTriggerId": [
-          "2147479553"
+          "2147479553",
+          "37"
         ],
         "blockingTriggerId": [
           "23"
@@ -697,7 +702,8 @@
           }
         ],
         "firingTriggerId": [
-          "2147479553"
+          "2147479553",
+          "37"
         ],
         "blockingTriggerId": [
           "34"
@@ -967,6 +973,54 @@
                 "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "PREENCHER"
+              }
+            ]
+          }
+        ],
+        "accountId": "0",
+        "containerId": "0"
+      },
+      {
+        "triggerId": "36",
+        "name": "CE - consent_analytics_granted",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "consent_analytics_granted"
+              }
+            ]
+          }
+        ],
+        "accountId": "0",
+        "containerId": "0"
+      },
+      {
+        "triggerId": "37",
+        "name": "CE - consent_marketing_granted",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "consent_marketing_granted"
               }
             ]
           }

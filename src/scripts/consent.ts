@@ -17,7 +17,7 @@ const MAX_AGE_SECONDS = 180 * 24 * 60 * 60;
 const CONSENT_EVENT = "hof:consent";
 
 const ANALYTICS_COOKIE_PREFIXES = ["_ga", "_clck", "_clsk", "CLID", "ANONCHK", "MR", "MUID", "SM"] as const;
-const MARKETING_COOKIE_PREFIXES = ["_gcl", "_fbp", "_fbc", "_ttp", "_tt_", "ttcsid"] as const;
+const MARKETING_COOKIE_PREFIXES = ["_gcl", "_fbp", "_fbc", "_ttp", "_tt_", "ttcsid", "__oppref", "__obref"] as const;
 
 declare global {
   interface Window {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds docs/gtm/hofclin-gtm-container.json, a GTM container to import (Admin → Importar contêiner).
 
-Everything docs/analytics-setup.md describes, as data: the four platform IDs are Constant
+Everything docs/analytics-setup.md describes, as data: the five platform IDs are Constant
 variables; every tag requires its Consent type. GTM rejects an empty constant, so an ID not
 known yet holds PLACEHOLDER, and a blocking trigger keeps that platform's tags from firing
 until the constant is changed in GTM. Run: python3 scripts/build-gtm-container.py
@@ -154,6 +154,28 @@ html("TikTok Pixel - base", """
 html("TikTok Pixel - Contact (WhatsApp)", """
 if (window.ttq) ttq.track("Contact");
 """, wa_trigger, ADS, tiktok_block)
+
+# Added after the first published version: created last so the IDs above stay stable on re-import.
+constant("ID - OpenAI Pixel", f"OpenAI Ads Manager → Conversões → fonte de dados → Pixel ID. {UNTIL_SET}")
+openai_block = blocked_until_set("ID - OpenAI Pixel")
+
+html("OpenAI Pixel - base", """
+(function (id) {
+  if (!id || id === "PREENCHER") return;
+  (function (w, d, s, u) {
+    if (w.oaiq) return;
+    var q = function () { q.q.push(arguments); };
+    q.q = [];
+    w.oaiq = q;
+    var js = d.createElement(s); js.async = true; js.src = u;
+    var first = d.getElementsByTagName(s)[0]; first.parentNode.insertBefore(js, first);
+  })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+  oaiq("init", { pixelId: id });
+  oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+})({{ID - OpenAI Pixel}});
+""", ALL_PAGES, ADS, openai_block,
+    "Grava __oppref (clique no anúncio do ChatGPT) e __obref; a landing copia os dois para o hof_attr. "
+    "Não dispare registration_completed/trial_started/subscription_created aqui: a API envia (ADR 0001).")
 
 base = {"accountId": "0", "containerId": "0"}
 for item in variables + triggers + tags:

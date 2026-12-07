@@ -18,8 +18,8 @@ export interface Touch {
   referrer: string | null;
 }
 
-type ClickIdKey = "gclid" | "gbraid" | "wbraid" | "fbclid" | "ttclid";
-type Ids = Partial<Record<ClickIdKey | "fbc" | "fbp" | "ttp", string>>;
+type ClickIdKey = "gclid" | "gbraid" | "wbraid" | "fbclid" | "ttclid" | "oppref";
+type Ids = Partial<Record<ClickIdKey | "fbc" | "fbp" | "ttp" | "obref", string>>;
 
 export interface Attribution {
   v: 1;
@@ -33,21 +33,24 @@ export interface Attribution {
 const COOKIE = "hof_attr";
 const MAX_AGE_SECONDS = 90 * 24 * 60 * 60;
 const MAX_STRING = 200;
+/** Click IDs get more room than touch strings: OpenAI's `oppref` is an opaque token of undocumented length. */
+const MAX_ID = 512;
 /** Contract: the encoded cookie stays under 2 KB — browsers silently drop cookies over ~4 KB. */
 const MAX_ENCODED = 2048;
 /** Touch string caps tried, in order, while the encoded cookie is over budget. */
 const TOUCH_CAPS: readonly number[] = [MAX_STRING, 100, 50, 25];
 /** Last resort when touches alone cannot fit: least useful first; URL click IDs go last. */
-const ID_DROP_ORDER: readonly (keyof Ids)[] = ["ttp", "fbp", "fbc", "wbraid", "gbraid", "ttclid", "fbclid", "gclid"];
+const ID_DROP_ORDER: readonly (keyof Ids)[] = ["obref", "ttp", "fbp", "fbc", "wbraid", "gbraid", "ttclid", "fbclid", "oppref", "gclid"];
 const SESSION_IDS_KEY = "hof_landing_ids";
 
-const CLICK_IDS: readonly ClickIdKey[] = ["gclid", "gbraid", "wbraid", "fbclid", "ttclid"];
+const CLICK_IDS: readonly ClickIdKey[] = ["gclid", "gbraid", "wbraid", "fbclid", "ttclid", "oppref"];
 const CLICK_ID_SOURCE: Record<ClickIdKey, string> = {
   gclid: "google",
   gbraid: "google",
   wbraid: "google",
   fbclid: "meta",
   ttclid: "tiktok",
+  oppref: "openai",
 };
 const SEARCH_ENGINES: readonly string[] = ["google", "bing", "duckduckgo", "yahoo", "ecosia"];
 
@@ -56,7 +59,7 @@ const clip = (value: string | null | undefined): string | null =>
 
 /** A click ID cut short matches nothing on the ad platform, so an oversized one is discarded, never truncated. */
 const idValue = (value: string | null | undefined): string | undefined =>
-  value && value.length <= MAX_STRING ? value : undefined;
+  value && value.length <= MAX_ID ? value : undefined;
 
 function isSameSite(host: string): boolean {
   return host === location.hostname || host === "hofclin.com.br" || host.endsWith(".hofclin.com.br");
@@ -215,6 +218,8 @@ function withConsent(attribution: Attribution, consent: ConsentState | null): At
     if (fbp) ids.fbp = fbp;
     const ttp = idValue(readCookie("_ttp"));
     if (ttp) ids.ttp = ttp;
+    const obref = idValue(readCookie("__obref"));
+    if (obref) ids.obref = obref;
     next.ids = ids;
   } else {
     delete next.ids;
@@ -253,7 +258,7 @@ export function recordVisit(consent: ConsentState | null): void {
 }
 
 /**
- * Re-applies Consent after the visitor changes it. Tag cookies (`_ga`, `_fbp`, `_ttp`)
+ * Re-applies Consent after the visitor changes it. Tag cookies (`_ga`, `_fbp`, `_ttp`, `__obref`)
  * appear a moment after GTM loads, so it samples them again a few times.
  */
 export function syncAttributionConsent(consent: ConsentState): void {

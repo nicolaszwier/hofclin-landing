@@ -36,7 +36,9 @@ Every trial CTA links to `https://app.hofclin.com.br/signup`, with `?plan=standa
     "fbc": "fb.1.1760727600000.<fbclid>",   // built from fbclid + capture time (ms)
     "fbp": "…",                             // copied from the _fbp cookie
     "ttclid": "…",
-    "ttp": "…"                              // copied from the _ttp cookie
+    "ttp": "…",                             // copied from the _ttp cookie
+    "oppref": "…",                          // OpenAI (ChatGPT ads) click reference, from the URL
+    "obref": "…"                            // OpenAI browser reference, copied from the __obref cookie
   },
   "gaClientId": "1234567890.1760727600"     // present only while consent.analytics is true; from _ga
 }
@@ -60,11 +62,11 @@ Every trial CTA links to `https://app.hofclin.com.br/signup`, with `?plan=standa
 ### Rules
 
 - **Non-direct visit:** the URL has any `utm_*` or click ID, or the referrer is another site. Only non-direct visits write `last`. A direct visit never overwrites it, and `first` is written only when absent.
-- **Inference without UTMs:** a click ID implies `medium: "cpc"` and `source` `google` (`gclid`/`gbraid`/`wbraid`), `meta` (`fbclid`) or `tiktok` (`ttclid`). A search-engine referrer (Google, Bing, DuckDuckGo, Yahoo, Ecosia) implies `medium: "organic"` and the engine as `source`. Any other referrer implies `medium: "referral"` and its host as `source`.
+- **Inference without UTMs:** a click ID implies `medium: "cpc"` and `source` `google` (`gclid`/`gbraid`/`wbraid`), `meta` (`fbclid`), `tiktok` (`ttclid`) or `openai` (`oppref`). ChatGPT ad links should still carry `utm_source=openai&utm_medium=cpc`: organic ChatGPT links arrive as `utm_source=chatgpt.com`, and the two must stay apart. A search-engine referrer (Google, Bing, DuckDuckGo, Yahoo, Ecosia) implies `medium: "organic"` and the engine as `source`. Any other referrer implies `medium: "referral"` and its host as `source`.
 - **UTMs travel regardless of Consent** — they identify a campaign, not a person.
-- **Click IDs, `fbc`, `fbp`, `ttp` require Marketing.** If Marketing is granted later in the same session, the landing captures the IDs from the session's landing URL at that moment. Revoking Marketing deletes `ids`.
+- **Click IDs, `fbc`, `fbp`, `ttp`, `obref` require Marketing.** If Marketing is granted later in the same session, the landing captures the IDs from the session's landing URL at that moment. Revoking Marketing deletes `ids`.
 - **`gaClientId` requires Analytics.** Revoking Analytics deletes it.
-- **Size budget.** Touch strings are cut to 200 characters. A click ID (or `fbc`/`fbp`/`ttp`) over 200 characters is discarded, never truncated — a partial ID matches nothing. If the encoded cookie still exceeds 2048 characters, the landing sheds data in this order until it fits: `term`, `content` and `id` from both touches; touch strings cut to 100, then 50, then 25 characters; then ids in the order `ttp`, `fbp`, `fbc`, `wbraid`, `gbraid`, `ttclid`, `fbclid`, `gclid`. Real campaign links never get past the first step.
+- **Size budget.** Touch strings are cut to 200 characters. A click ID (or `fbc`/`fbp`/`ttp`/`obref`) over 512 characters is discarded, never truncated (`oppref` is an opaque token of undocumented length, so ids get more room than touch strings) — a partial ID matches nothing. If the encoded cookie still exceeds 2048 characters, the landing sheds data in this order until it fits: `term`, `content` and `id` from both touches; touch strings cut to 100, then 50, then 25 characters; then ids in the order `obref`, `ttp`, `fbp`, `fbc`, `wbraid`, `gbraid`, `ttclid`, `fbclid`, `oppref`, `gclid`. Real campaign links never get past the first step.
 
 ## 3. What the app sends
 
@@ -74,15 +76,16 @@ Every trial CTA links to `https://app.hofclin.com.br/signup`, with `?plan=standa
 
 ## 4. Funnel events reported by the API
 
-| Funnel event | When | GA4 (Measurement Protocol) | Meta (Conversions API) | TikTok (Events API) |
-| --- | --- | --- | --- | --- |
-| `sign_up` | `POST /auth/signup` succeeds | `sign_up` | `CompleteRegistration` | `CompleteRegistration` |
-| `trial_start` | Clinic created (Trial begins) | `trial_start` (key event, imported into Google Ads) | `StartTrial` | `Subscribe` |
-| `add_payment_info` | Card registered through Checkout | `add_payment_info` | `AddPaymentInfo` | `AddPaymentInfo` |
-| `purchase` | First `paid` Payment confirmed by the gateway | `purchase` (value, `BRL`, Plan) | `Purchase` (value, `BRL`) | `CompletePayment` (value, `BRL`) |
+| Funnel event | When | GA4 (Measurement Protocol) | Meta (Conversions API) | TikTok (Events API) | OpenAI (Conversions API) |
+| --- | --- | --- | --- | --- | --- |
+| `sign_up` | `POST /auth/signup` succeeds | `sign_up` | `CompleteRegistration` | `CompleteRegistration` | `registration_completed` |
+| `trial_start` | Clinic created (Trial begins) | `trial_start` (key event, imported into Google Ads) | `StartTrial` | `Subscribe` | `trial_started` (campaign goal) |
+| `add_payment_info` | Card registered through Checkout | `add_payment_info` | `AddPaymentInfo` | `AddPaymentInfo` | — |
+| `purchase` | First `paid` Payment confirmed by the gateway | `purchase` (value, `BRL`, Plan) | `Purchase` (value, `BRL`) | `CompletePayment` (value, `BRL`) | `subscription_created` (`amount` in centavos, `BRL`) |
 
 The platform event names are the proposed mapping; verify each against the platform's current docs when implementing.
 
 - GA4 receives an event only when `gaClientId` is present. Google Ads learns conversions by importing the GA4 key events — no Google Ads API in v1.
 - Meta and TikTok receive an event only when `consent.marketing` is true. With it, the event carries the clinic admin's email and phone, normalized and SHA-256 hashed, plus `fbc`/`fbp` or `ttclid`/`ttp`, IP and user agent. Never any patient data.
+- OpenAI receives an event only when `consent.marketing` is true. `POST https://bzr.openai.com/v1/events?pid=<PIXEL-ID>` with the Conversions API key as Bearer (server-only). Each event: a stable `id` (reused on retries), `timestamp_ms` within the last 7 days, `action_source: "web"`, `source_url`, `oppref` exactly as stored, and `user` with `obref`, `emails_sha256`/`phone_numbers_sha256` (lists, at most three values), `ip_address`, `user_agent`. Phone hashing keeps the country code and strips `+`, spaces and punctuation (`5511999998888`). Exactly one standard event can be a conversion-optimized campaign's goal; use `trial_started`. Docs: https://developers.openai.com/ads/conversions-api
 - Reporting is asynchronous and retried. It never blocks or fails the user's request.

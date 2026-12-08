@@ -1,7 +1,7 @@
 ---
 /**
  * Text joined by " · ", rendered so a narrow line never starts with the dot:
- * each part keeps its trailing dot and never splits from it.
+ * the last word of each part is glued to its trailing dot, and a long part can still wrap between its other words.
  */
 interface Props {
   text: string;
@@ -10,4 +10,5 @@ interface Props {
 const parts = Astro.props.text.split(" · ");
 ---
 
-{parts.map((part, index) => <><span class="whitespace-nowrap">{part}{index < parts.length - 1 && " ·"}</span>{index < parts.length - 1 && " "}</>)}
+{/* Kept on one line: Astro would turn line breaks between these nodes into spaces. */}
+{parts.map((part, index) => { const isLast = index === parts.length - 1; const cut = part.lastIndexOf(" "); return <>{cut === -1 ? "" : part.slice(0, cut + 1)}<span class="whitespace-nowrap">{cut === -1 ? part : part.slice(cut + 1)}{!isLast && " ·"}</span>{!isLast && " "}</>; })}

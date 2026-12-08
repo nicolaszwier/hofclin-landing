@@ -1,14 +1,20 @@
 ---
 import Icon from "../Icon.astro";
-import SectionHeading from "../SectionHeading.astro";
 import TreatmentSessionsMock from "../mockups/TreatmentSessionsMock.astro";
 import ApplicationMock from "../mockups/ApplicationMock.astro";
 
-/** The two specialties side by side: each works on its own, and they share the patient's history. */
+/**
+ * The two specialties side by side: each works on its own, and they share the patient's history.
+ * On the home page it follows the practice switch: one specialty takes the whole section, with its
+ * own heading and a pointer to the other (via `data-area` and `data-show`, CSS only).
+ */
 const columns = [
   {
     icon: "tooth",
+    area: "odonto",
     title: "Odontologia",
+    heading: "Prontuário odontológico, dente a dente",
+    other: { question: "A clínica também faz harmonização?", text: "O faceograma fica no mesmo prontuário.", href: "/harmonizacao-orofacial", label: "Conheça o prontuário de harmonização" },
     text: "Odontograma por dente e face, com o que o paciente já tinha separado do que a clínica planejou.",
     points: [
       "Condições e tratamentos no mesmo mapa",
@@ -21,7 +27,10 @@ const columns = [
   },
   {
     icon: "face",
+    area: "hof",
     title: "Harmonização orofacial",
+    heading: "Prontuário de harmonização orofacial, ponto a ponto",
+    other: { question: "A clínica também atende odontologia?", text: "O odontograma fica no mesmo prontuário.", href: "/odontologia", label: "Conheça o prontuário odontológico" },
     text: "Faceograma com pontos de aplicação e doses, e a rastreabilidade de cada produto aplicado.",
     points: [
       "Regiões, pontos e doses marcados no rosto, de frente e de perfil",
@@ -37,26 +46,33 @@ const columns = [
 
 <section class="border-y border-hairline bg-cream py-20 md:py-28" aria-labelledby="especialidades-titulo">
   <div class="container-page">
-    <SectionHeading
-      id="especialidades-titulo"
-      title="Odontograma para os dentes, faceograma para o rosto"
-      subtitle="Cada mapa funciona sozinho. Se a clínica faz as duas coisas, os registros dos dois aparecem juntos no histórico do paciente."
-    />
-    <div class="mt-14 grid grid-cols-1 border-t border-hairline-strong lg:grid-cols-2">
+    {/* Same markup as SectionHeading; one heading per practice state. */}
+    <div class="flex max-w-2xl flex-col gap-4">
+      <h2 id="especialidades-titulo" class="text-heading text-balance">
+        <span data-show="both">Odontograma para os dentes, faceograma para o rosto</span>
+        {columns.map((column) => <span data-show={column.area}>{column.heading}</span>)}
+      </h2>
+      <p class="text-lg text-pretty text-charcoal" data-show="both">
+        Cada mapa funciona sozinho. Se a clínica faz as duas coisas, os registros dos dois aparecem juntos no histórico do paciente.
+      </p>
+      {columns.map((column) => <p class="text-lg text-pretty text-charcoal" data-show={column.area}>{column.text}</p>)}
+    </div>
+    <div class="spec-grid mt-14 grid grid-cols-1 border-t border-hairline-strong lg:grid-cols-2">
       {
         columns.map((column, index) => (
           <article
+            data-area={column.area}
             class:list={[
-              "flex flex-col gap-6 pt-10",
+              "spec-article flex flex-col gap-6 pt-10",
               index === 0 ? "pb-12 lg:pr-14 lg:pb-0" : "border-t border-hairline-strong lg:border-t-0 lg:border-l lg:pl-14",
             ]}
           >
-            <h3 class="flex items-center gap-2.5 text-subheading">
+            <h3 class="flex items-center gap-2.5 text-subheading" data-show="both">
               <Icon name={column.icon} size={26} class="shrink-0 text-sand-deep" />
               {column.title}
             </h3>
-            <p class="max-w-lg text-lg text-pretty text-charcoal">{column.text}</p>
-            <ul class="flex flex-col gap-2.5 text-[15px]">
+            <p class="max-w-lg text-lg text-pretty text-charcoal" data-show="both">{column.text}</p>
+            <ul class="spec-points flex flex-col gap-2.5 text-[15px]">
               {column.points.map((point) => (
                 <li class="flex gap-3">
                   <Icon name="check" size={18} class="mt-0.5 shrink-0 text-sand-deep" />
@@ -64,15 +80,62 @@ const columns = [
                 </li>
               ))}
             </ul>
-            <div class="max-w-[480px]" aria-hidden="true">
-              {column.mock === "plan" ? <TreatmentSessionsMock /> : <ApplicationMock />}
+            {/* A paper well on the cream section; its bottom edge crops the preview, as in the feature tour. */}
+            <div class="spec-mock overflow-hidden rounded-[var(--radius-card-lg)] bg-paper px-5 pt-8 sm:px-10 md:pt-10" aria-hidden="true">
+              <div class="mx-auto max-w-[480px] translate-y-5">
+                {column.mock === "plan" ? <TreatmentSessionsMock class="pb-5" /> : <ApplicationMock class="pb-5" />}
+              </div>
             </div>
-            <a href={column.href} class="link-arrow self-start">
-              {column.linkLabel} <Icon name="arrow-right" size={16} />
-            </a>
+            <div class="spec-links flex flex-col items-start gap-6">
+              <a href={column.href} class="link-arrow">
+                {column.linkLabel} <Icon name="arrow-right" size={16} />
+              </a>
+              <p class="max-w-md border-t border-hairline pt-6 text-[15px] text-pretty text-charcoal" data-show={column.area}>
+                {column.other.question} {column.other.text}{" "}
+                <a href={column.other.href} class="font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
+                  {column.other.label}
+                </a>
+              </p>
+            </div>
           </article>
         ))
       }
     </div>
   </div>
 </section>
+
+<style>
+  /* One specialty chosen: the other article goes (restated here, since the grid rule below outranks the global one)… */
+  :global([data-practice-root]:has(input[name="pratica"][value="odonto"]:checked)) .spec-article:not([data-area="odonto"]),
+  :global([data-practice-root]:has(input[name="pratica"][value="hof"]:checked)) .spec-article:not([data-area="hof"]) {
+    display: none;
+  }
+  /* …and the remaining one takes the full width. */
+  :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-article {
+    padding: 40px 0 0;
+    border: 0;
+  }
+  @media (min-width: 1024px) {
+    /* Points and links on the left, the preview on the right, in the site's 5fr / 7fr split. */
+    :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-article {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 80px;
+      row-gap: 32px;
+    }
+    :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-points {
+      grid-area: 1 / 1;
+    }
+    :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-links {
+      grid-area: 2 / 1;
+    }
+    :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-mock {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: start;
+    }
+  }
+</style>

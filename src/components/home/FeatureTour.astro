@@ -1,6 +1,5 @@
 ---
 import Icon, { type IconName } from "../Icon.astro";
-import SectionHeading from "../SectionHeading.astro";
 import AnamnesisMock from "../mockups/AnamnesisMock.astro";
 import AgendaMock from "../mockups/AgendaMock.astro";
 import QuoteMock from "../mockups/QuoteMock.astro";
@@ -49,11 +48,17 @@ const features: { id: string; icon: IconName; label: string; title: string; text
 <section class="py-20 md:py-32" aria-labelledby="recursos-titulo" data-tour>
   <div class="container-page grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
     <div class="lg:sticky lg:top-32 lg:self-start">
-      <SectionHeading
-        id="recursos-titulo"
-        title="O que a recepção e o dentista usam todo dia"
-        subtitle="A anamnese assinada fica no prontuário, o tratamento planejado vira orçamento e o paciente com retorno vencido entra numa lista."
-      />
+      {/* Same markup as SectionHeading; the title follows the practice switch on the home page. */}
+      <div class="flex max-w-2xl flex-col gap-4">
+        <h2 id="recursos-titulo" class="text-heading text-balance">
+          <span data-show="both odonto">O que a recepção e o dentista usam todo dia</span>
+          <span data-show="hof">O que você usa todo dia no consultório</span>
+        </h2>
+        <p class="text-lg text-pretty text-charcoal">
+          A anamnese assinada fica no prontuário, o tratamento planejado vira orçamento e o paciente com retorno vencido entra numa
+          lista.
+        </p>
+      </div>
       <ol class="mt-10 hidden border-t border-hairline lg:block">
         {
           features.map((feature) => (

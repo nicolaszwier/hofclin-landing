@@ -25,7 +25,7 @@ const rows: Row[] = [
 ---
 
 <div class:list={["mock-card overflow-hidden", className]}>
-  <div class="flex items-center justify-between gap-3 border-b border-hairline px-4 py-3">
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-hairline px-4 py-3">
     <span class="pill-tag"><Icon name="calendar" size={15} class="text-sand-deep" /> Hoje</span>
     <span class="text-xs text-charcoal">qui., 16 de outubro</span>
   </div>
@@ -49,7 +49,7 @@ const rows: Row[] = [
               <span class="truncate text-xs font-medium">{item.patient}</span>
               {item.lead ? (
                 <span class="flex min-w-0 items-center gap-1.5">
-                  <span class="chip shrink-0 border border-sand-deep px-1.5 py-0 text-[10px] leading-[14px] text-sand-ink">Pré-cadastro</span>
+                  <span class="chip shrink-0 border border-sand-deep px-1.5 py-0 text-[11px] leading-[14px] text-sand-ink">Pré-cadastro</span>
                   <span class="hidden truncate text-[11px] text-charcoal sm:block">{item.procedure}</span>
                 </span>
               ) : (

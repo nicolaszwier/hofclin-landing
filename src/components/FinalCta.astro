@@ -8,7 +8,7 @@ interface Props {
   placement?: string;
 }
 
-const { title = "10 dias para testar com os seus pacientes", plan, placement = "final" } = Astro.props;
+const { title = "10 dias para usar o Hofclin na sua clínica", plan, placement = "final" } = Astro.props;
 ---
 
 <section class="px-3 pb-3 md:px-4 md:pb-4" aria-labelledby="cta-final-titulo">
@@ -17,9 +17,9 @@ const { title = "10 dias para testar com os seus pacientes", plan, placement = "
       <path fill="currentColor" d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"></path>
     </svg>
     <div class="relative mx-auto flex max-w-2xl flex-col items-center gap-6">
-      <h2 id="cta-final-titulo" class="text-heading text-balance">{title}</h2>
+      <h2 id="cta-final-titulo" class="text-heading text-balance"><slot name="title">{title}</slot></h2>
       <p class="max-w-lg text-lg text-white/75">
-        Cadastre sua clínica, convide a equipe e comece a usar. Funciona no navegador, sem instalar nada.
+        Cadastre sua clínica e comece a usar, com ou sem equipe. Funciona no navegador, sem instalar nada.
       </p>
       <div class="flex flex-col items-center gap-3">
         <CtaButton placement={placement} plan={plan} />

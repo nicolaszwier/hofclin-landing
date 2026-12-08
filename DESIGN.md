@@ -255,14 +255,14 @@ The system explicitly rejects **spa or beauty-salon gloss** (rose gold, glossy s
 The palette is a warm monochrome with one action color (crimson) and one informational accent family (sand).
 
 ### Primary
-- **Hofclin Crimson** (`crimson`): the fill of the primary CTA ("Comece a usar gratuitamente", "Começar grátis", "Testar o Pro grátis") and the main color of the logo. It is the same color as the app's primary, so the hand-off from landing to app feels like one product.
+- **Hofclin Crimson** (`crimson`): the fill of the primary CTA ("Testar grátis por 10 dias", "Testar grátis", "Testar o Pro grátis") and the main color of the logo. It is the same color as the app's primary, so the hand-off from landing to app feels like one product.
 - **Pressed Crimson** (`crimson-hover`): the hover state of the primary button, and nothing else.
 
 ### Secondary
 - **Warm Sand** (`sand`): the logo's second color, the base of the hero gradient, the icon on the checked practice-switch segment, the fill inside planned teeth and filler points in the charts, the harmonização bar in the agenda preview, and the low-opacity sparkle on the final CTA band. Never used for text.
 - **Burnished Sand** (`sand-deep`): the same hue deepened until it reads at icon size. It colors every line icon, checkmark, flow arrow, legend swatch, toxin point and completed tooth in the charts, and "done" chips in the previews. It is a graphic color, not a text color.
-- **Inked Sand** (`sand-ink`): Burnished Sand darkened until it holds at least 4.5:1 on paper, cream, and Sand Wash. It is the text color whenever sand has to be read: the "Mais completo" badge, planned and in-progress chips, harmonização area chips, the record avatar's initials, and "Preço sugerido" in the cost calculator.
-- **Sand Wash** (`sand-soft`): the ground under the record avatar, the "Mais completo" badge, planned and harmonização chips, planned teeth, the small icon circles inside the Retornos preview, and the text-selection highlight.
+- **Inked Sand** (`sand-ink`): Burnished Sand darkened until it holds at least 4.5:1 on paper, cream, and Sand Wash. It is the text color whenever sand has to be read: the "Com financeiro" badge, planned and in-progress chips, harmonização area chips, the record avatar's initials, and "Preço sugerido" in the cost calculator.
+- **Sand Wash** (`sand-soft`): the ground under the record avatar, the "Com financeiro" badge, planned and harmonização chips, planned teeth, the small icon circles inside the Retornos preview, and the text-selection highlight.
 
 ### Neutral
 - **Warm Ink** (`ink`): headings, primary text, the outline of the highlighted plan card, the focus ring, and the background of the final CTA band. It replaces pure black everywhere.
@@ -304,7 +304,7 @@ The palette is a warm monochrome with one action color (crimson) and one informa
 - **Body List** (`body-list`): check-lists, feature points, FAQ answers (relaxed to 1.625 line-height), the practice-switch legend and segments on phones, record pane titles, and the guarantee titles. It is the size for anything read as a list rather than a paragraph.
 - **Body Small** (`body-sm`): fine print, guarantee descriptions, footer links, and the consent banner.
 - **Label** (`label`): pill-tag text in preview headers. The record's 13px meta lines share its size at weight 400.
-- **Chip** (`chip`): status and area chips inside previews, plus the "Mais completo" and record specialty chips set at 12px.
+- **Chip** (`chip`): status and area chips inside previews, plus the "Com financeiro" and record specialty chips set at 12px.
 
 ### Named Rules
 **The Tight Heading Rule.** Display and headline sizes always carry -0.04em tracking, and titles carry -0.035em. Flattening the tracking makes Poppins look generic.
@@ -317,7 +317,7 @@ The palette is a warm monochrome with one action color (crimson) and one informa
 
 The page is a centered column with a max width of 1200px and side gutters of 16px (32px from 768px up). Sections stack vertically with 80px of vertical padding, 112px from 768px up (128px for the feature tour and the finance section). Paper and cream sections alternate, and a cream section is usually edged with hairline borders.
 
-Two framed bands bracket every marketing page. The **hero band** is inset from the viewport by 12px (16px from 768px up) rather than running full-bleed. It has rounded corners, carries the sand-light gradient, and centers the H1 (with a breadcrumb above it on feature pages), a subtitle, the practice switch on the home page, the CTA, and the "10 dias grátis · Cartão de crédito não obrigatório" reassurance line. The patient record then rises out of its lower edge: the band keeps deep bottom padding and the record pulls up over it with a negative top margin, so the sheet overlaps the band instead of sitting inside it. The **final CTA band** mirrors the hero at the foot of the page in Warm Ink with white text.
+Two framed bands bracket every marketing page. The **hero band** is inset from the viewport by 12px (16px from 768px up) rather than running full-bleed. It has rounded corners, carries the sand-light gradient, and centers the H1 (with a breadcrumb above it on feature pages), a subtitle, the CTA, and the "Sem cartão de crédito · Você só paga se decidir continuar" reassurance line, in that order. On the home page the practice switch comes last and sits on the seam (see Practice Switch). The patient record then rises out of its lower edge: the band keeps deep bottom padding and the record pulls up over it with a negative top margin, so the sheet overlaps the band instead of sitting inside it. The **final CTA band** mirrors the hero at the foot of the page in Warm Ink with white text.
 
 The hero is the only centered composition. Section headings align left by default, with the H2 and its subtitle capped at about 42rem and 56px before the content. Sections that explain one idea against its evidence use a **two-column split** from 1024px up: about 5fr for the heading column and 7fr for the content, with an 80px gap. The feature tour, security, and FAQ use it, and the tour and FAQ keep their left column sticky 128px from the top. Feature-page rows without a preview use the same split, with their points in two columns.
 
@@ -346,7 +346,7 @@ Depth is mostly tonal: cream against paper, with 1px hairlines. Shadows are rese
 
 The form language is soft and consistent. Anything you press or that labels something is a full pill (100px): buttons, the practice switch and its thumb, pill tags, chips, the record avatar, the round menu trigger, and the WhatsApp button. Anything that holds content is a rounded rectangle on a short scale: 8px for dose rows inside the record, 12px for consent options, 18px for preview sheets, the consent banner, and the legal draft note, 32px for the patient record, preview wells, plan cards, and the FAQ container, and 28px (40px from 768px up) for the hero and final CTA bands.
 
-Borders are always 1px hairlines, and ruled lists stand in for boxes: the security definitions, the pricing guarantees, the feature-tour index, and the record history are separated by rules, not tiles. The only heavier outline is the Warm Ink border on the highlighted plan card. Previews are cropped by the bottom edge of their well, and a preview is never shown floating whole in empty space. Only the finance pair overlaps, with its upper sheet tilted 2°.
+Borders are always 1px hairlines, and ruled lists stand in for boxes: the security definitions, the pricing guarantees, the feature-tour index, and the record history are separated by rules, not tiles. The only heavier outline is the Warm Ink border on the highlighted plan card. Previews are cropped by the bottom edge of their well (cream on a paper section, paper on a cream one, as in Especialidades), and a preview is never shown floating whole in empty space. Only the finance pair overlaps, with its upper sheet tilted 2°.
 
 Icons are custom single-weight line drawings (1.6px stroke, round caps and joins, `currentColor`) at 14–26px. They sit inline beside the heading, term, or label they belong to. Filled icon variants are never used.
 
@@ -367,7 +367,9 @@ The home hero asks "O que a sua clínica faz?" and the answer recomposes the rec
 - **Track:** a white pill with a Strong Hairline border, 5px of inner padding, and the Hairline shadow. Segments are 48px tall (52px from 768px up), charcoal Poppins 500 with a Burnished Sand icon, and turn Warm Ink on hover.
 - **Thumb:** a Sand Wash pill with a 1px inset Burnished Sand ring (3:1 or more against the white track) and the Hairline shadow slides under the checked segment. The checked label turns Inked Sand at Poppins 600. The selection reads as information, not as an action, so it stays light and never takes Warm Ink or crimson.
 - **Focus:** the radio stays invisible and full-size over its segment; keyboard focus draws the global ink ring on the segment label.
-- **Motion:** the thumb slides with a 280ms CSS transform transition on `cubic-bezier(0.16, 1, 0.3, 1)`, starting on the click frame. The subtitles above it share one grid cell and swap by visibility, so the switch never moves.
+- **Accessible names:** each radio is named with its full and short label ("Harmonização (HOF)"), so voice control matches the short labels phones show. The subtitles are not a live region; a visually hidden `role="status"` line inside the fieldset announces what the record now shows ("Prontuário só com o faceograma.").
+- **Placement:** last in the hero, after the CTA and its reassurance line, so the question sits directly on the answer. The record's top edge meets the middle of the track: the band keeps 106px of bottom padding (176px from 768px up), the record pulls up 136px (208px), and the patient bar pads 46px on top (52px) to clear the half of the track that overlaps the sheet. The switch stacks above the sheet.
+- **Motion:** the thumb slides with a 280ms CSS transform transition on `cubic-bezier(0.16, 1, 0.3, 1)`, starting on the click frame. The subtitles above the CTA share one grid cell and swap by visibility, so neither the CTA nor the switch moves.
 
 ### Patient Record (signature component)
 One fictional patient's prontuário (Marina Alves, 34), shared by every preview on the site so the odontograma, faceograma, history, anamnese, and products all describe one person.
@@ -375,8 +377,15 @@ One fictional patient's prontuário (Marina Alves, 34), shared by every preview 
 - **Patient bar:** a 44px Sand Wash avatar with Inked Sand initials, the name in Poppins 600, a 13px charcoal meta line that ends "dados fictícios", and specialty chips following the Area Code Rule.
 - **Panes:** odontograma and faceograma side by side from 1024px, divided by a hairline, each with a 15px semibold title, a Burnished Sand icon, a chart, and a legend. Each pane is a size container: when one pane has the record to itself (from 760px of pane width) it opens a side list (procedures by tooth, or products with lot and expiry); below 420px the face stacks above its doses; below 430px the odontograma switches from two arch rows to four quadrant rows so tooth numbers stay at 11px or more.
 - **History:** a ruled list of visits with date, title, detail, and an area chip, filtered to the chosen specialty.
-- **State:** on the home page the checked radio drives every state through `:has()` on the hero root, on the same frame and without JavaScript. The specialty pages fix the state with `data-practice` on the record.
+- **State:** on the home page the checked radio drives every state through `:has()` on a `data-practice-root` wrapper around all the page's sections, on the same frame and without JavaScript. The specialty pages fix the state with `data-practice` on the record.
 - **Motion:** the new layout applies immediately; the panes and the history then settle in with a 260ms Web Animation (opacity from 0.4 and a 6px rise, `cubic-bezier(0.16, 1, 0.3, 1)`) that never blocks input. Under reduced motion nothing animates.
+
+### The Choice Below the Hero
+The practice switch keeps working past the record. Anything that follows it carries `data-show` with the states it belongs to (`both`, `odonto`, `hof`, space-separated); anything that belongs to one specialty can use `data-area` instead. Both are CSS only, and outside the home page everything shows.
+- **Especialidades:** "As duas" shows both columns side by side. One specialty takes the whole section: its own H2 ("Prontuário odontológico, dente a dente" or "Prontuário de harmonização orofacial, ponto a ponto"), its one-line description as the subtitle, then the points and the link on the left and the preview on the right in the 5fr / 7fr split. A hairline-topped 15px line under the link points to the other specialty ("A clínica também faz harmonização? O faceograma fica no mesmo prontuário.").
+- **Feature tour H2:** "O que a recepção e o dentista usam todo dia" for As duas and Odontologia; "O que você usa todo dia no consultório" for Harmonização, where the visitor is often working alone.
+- **Final CTA H2:** "10 dias para usar o Hofclin na sua clínica" for As duas and on the specialty pages; a single specialty names its prontuário ("10 dias para testar o prontuário odontológico" / "…de harmonização"). The body line, "com ou sem equipe", fits a clinic of any size on every page.
+- Only the record animates on a change; other sections swap without motion, since they are off-screen when the choice is made.
 
 ### Feature Tour (signature component)
 The rest of the record, one screen at a time, in the two-column split.
@@ -390,35 +399,35 @@ A cream well with 32px corners and 32px top padding (48px from 768px up; 20px si
 White sheets (18px corners, hairline border, Mock shadow) that rebuild real screens in HTML and SVG: the odontograma, faceograma, anamnese with its signature line, agenda, orçamento, insights, treatment sessions, applications, finance, and cost calculator. A preview header is a pill tag plus a charcoal meta line. All marks inside use the sand family over slate line art. All names and data are fictional, previews are `aria-hidden` or carry a descriptive label, and they are never screenshots of real patient records.
 
 ### Chips and Tags
-- **Pill tag:** white, Strong Hairline border, 13px Poppins 500 Warm Ink with a Burnished Sand icon. It labels preview headers only ("Hoje", "Toxina botulínica", "Tratamento de canal · 16"), never page headings.
+- **Pill tag:** white, Strong Hairline border, 13px Poppins 500 Warm Ink with a Burnished Sand icon. It labels preview headers only ("Hoje", "Toxina botulínica", "Tratamento de canal · 16"), never page headings. It never wraps inside its outline.
 - **Status chips (inside previews):** 11px Poppins 500 pills. Done is Inked Sand with white text (6.2:1), planned is Sand Wash with Inked Sand text, in progress is outlined in Burnished Sand with Inked Sand text, and a recorded condition is Cloud with charcoal text. In the agenda, attended is Cloud with charcoal text and scheduled is outlined in Strong Hairline. State is shown through sand depth, never through green, amber, or red.
 - **Area chips:** odontologia is Cloud with charcoal text, harmonização is Sand Wash with Inked Sand text, and shared is outlined in Strong Hairline.
-- **Highlight chip:** Sand Wash with Inked Sand text ("Mais completo"), and only one per view.
+- **Highlight chip:** Sand Wash with Inked Sand text ("Com financeiro"), and only one per view.
 
 ### Dotted Lines
-Meta text joined by " · " (age · since · dados fictícios, "1 concluído · 2 planejados", tooth · face). Each part keeps its trailing dot and never wraps inside itself, so a narrow line never starts with a dot.
+Meta text joined by " · " (age · since · dados fictícios, "1 concluído · 1 em andamento · 1 planejado", tooth · face). The last word of each part is glued to its trailing dot, so a narrow line never starts with a dot, while a long part can still wrap between its other words. Values that must not split, like "mar. 2024", use a non-breaking space.
 
 ### Ruled Lists
 Where earlier versions used tiles, the system uses rules.
 - **Definition list (security):** opens with a Strong Hairline rule; each row is a hairline-separated pair, 24px of vertical padding, with the term (Poppins 600, inline Burnished Sand icon) in a 15rem column and the charcoal description beside it.
 - **Check-list:** Body List text with 18px Burnished Sand checkmarks, 12px apart, often opened by a hairline rule.
-- **Guarantee strip:** one ruled band of four cells, each an icon, a semibold Body List title, and a Body Small charcoal line.
+- **Guarantee strip:** one ruled band of four cells, each a semibold Body List title with its icon inline to the left, over a Body Small charcoal line.
 
 ### Cards / Containers
 - **Plan cards:** Standard is cream with a hairline border. Pro is white with a Warm Ink border and the Card shadow. Both are 32px corners with 40px padding (32px on phones), and the CTA is pinned to the bottom of each.
-- **FAQ:** the questions sit in the split's right column in one white 32px container with hairline dividers between native `<details>` rows. The question sets in Poppins 500, the charcoal chevron rotates 180° when open, and the answer sets in Body List charcoal at 1.625 line-height. The sticky left column carries the H2 and a contact line with the support e-mail.
+- **FAQ:** the questions sit in the split's right column in one white 32px container with hairline dividers between native `<details>` rows. The question sets in Poppins 500, the charcoal chevron rotates 180° when open, and the answer sets in Body List charcoal at 1.625 line-height. The sticky left column carries the H2 and a contact line with a WhatsApp link.
 
 ### Inputs / Fields
 The landing has no text inputs; signup happens in the app. The form controls are the practice switch's radios and the consent dialog's checkboxes. Each checkbox sits in a 12px-cornered option card with a hairline border, 16px padding, a semibold title, and a charcoal description, and the checkbox is accented in Warm Ink.
 
 ### Navigation
-The logo (horizontal SVG, 28–32px tall) sits on the left. Links in the center are 14px Poppins 500 charcoal and turn Warm Ink on hover or when they are the current page (`aria-current`). On the right are ghost "Entrar" and primary "Começar grátis". On mobile a round hairline trigger opens a full-width white sheet with stacked links and full-width buttons.
+The logo (horizontal SVG, 28–32px tall) sits on the left. Links in the center are 14px Poppins 500 charcoal and turn Warm Ink on hover or when they are the current page (`aria-current`). On the right are ghost "Entrar" and primary "Testar grátis". Below 1024px the header keeps a compact primary "Testar grátis" (44px tall) beside a 44px round hairline trigger; since the header is sticky, the Trial CTA is always one tap away on a phone. The trigger opens a full-width white sheet with stacked links and full-width buttons.
 
 ### Consent Banner
 A white card with 18px corners and stacked Card and Mock shadows. It sits bottom-left on desktop (max 440px wide) and spans the bottom edge on mobile. **Reject and Accept are both Ghost buttons of equal size, side by side**, with "Personalizar" as an underlined text button below. Consent UI never uses the primary crimson button.
 
 ### WhatsApp Button and Bubble
-A 56px WhatsApp Green circle with the Button shadow, fixed bottom-right (16px from the edges, 24px from the right at 768px up) and riding above the consent banner on phones. Once the footer is on screen and the visitor has scrolled past the first screen, a speech bubble opens to its left: a white card with 18px corners, hairline border, stacked Card and Mock shadows, and a small tail pointing at the button. It reads "Ficou com alguma dúvida?" in Warm Ink 500 over an underlined charcoal "Fale com a gente pelo WhatsApp.", and has a slate close button. It slides in 8px and fades over 300ms on `cubic-bezier(0.16, 1, 0.3, 1)`, waits while the consent banner is open, and stays shut for the page view once closed or clicked. The bubble stays white; the green belongs to the button alone.
+A WhatsApp Green circle with the Button shadow, fixed bottom-right: 48px and 12px from the edges on phones, so it covers less of the full-width content, then 56px, 16px from the bottom and 24px from the right at 768px up. It rides above the consent banner on phones. Once the footer is on screen and the visitor has scrolled past the first screen, a speech bubble opens to its left: a white card with 18px corners, hairline border, stacked Card and Mock shadows, and a small tail pointing at the button. It reads "Ficou com alguma dúvida?" in Warm Ink 500 over an underlined charcoal "Fale com a gente pelo WhatsApp.", and has a slate close button. It slides in 8px and fades over 300ms on `cubic-bezier(0.16, 1, 0.3, 1)`, waits while the consent banner is open, and stays shut for the page view once closed or clicked. The bubble stays white; the green belongs to the button alone.
 
 ### Final CTA Band
 A Warm Ink band with 28px corners (40px from 768px up). It holds a white headline, a subtitle in 75% white, the primary crimson CTA, and the reassurance line. A large Warm Sand sparkle at 25% opacity sits in the top-right corner, the only decorative mark in the system.

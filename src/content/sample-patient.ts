@@ -12,7 +12,7 @@ export const samplePatient = {
   name: "Marina Alves",
   initials: "MA",
   age: 34,
-  since: "mar. 2024",
+  since: "mar.\u00a02024", // non-breaking: month and year stay on one line
 };
 
 /** FDI numbering, in chart order (patient's right on the viewer's left). */

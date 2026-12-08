@@ -45,7 +45,7 @@ const areaTag = {
     <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-sand-soft text-sm font-semibold text-sand-ink" aria-hidden="true">
       {samplePatient.initials}
     </span>
-    <span class="flex min-w-0 flex-col">
+    <span class="flex min-w-0 flex-[1_1_12rem] flex-col">
       <span class="text-base font-semibold tracking-[-0.02em] md:text-lg">{samplePatient.name}</span>
       <span class="text-[13px] text-charcoal"><Dotted text={`${samplePatient.age} anos · paciente desde ${samplePatient.since} · dados fictícios`} /></span>
     </span>
@@ -59,7 +59,7 @@ const areaTag = {
     <div class="rec-pane rec-odonto">
       <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span class="flex items-center gap-2 text-[15px] font-semibold"><Icon name="tooth" size={18} class="text-sand-deep" /> Odontograma</span>
-        <span class="text-[13px] text-charcoal"><Dotted text="1 concluído · 2 planejados" /></span>
+        <span class="text-[13px] text-charcoal"><Dotted text="1 concluído · 1 em andamento · 1 planejado" /></span>
       </div>
       <div class="rec-pane-body">
         <div class="rec-pane-main">
@@ -168,6 +168,8 @@ const areaTag = {
   }
   .rec-pane-body {
     display: grid;
+    /* minmax(0, …) lets the track shrink below its content, so chips never push past the sheet. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   /* Product lots only show when the faceograma has the record to itself. */
@@ -215,6 +217,12 @@ const areaTag = {
 </style>
 
 <style is:global>
+  /* Phones, both specialties: the shared history keeps its three latest visits, so the record stays near two screens. */
+  @media (max-width: 639px) {
+    [data-practice-root]:has(input[name="pratica"][value="both"]:checked) .rec-history li:nth-child(n + 4) {
+      display: none;
+    }
+  }
   /* One pane left: it spans the record. */
   :is(
       [data-practice="odonto"],

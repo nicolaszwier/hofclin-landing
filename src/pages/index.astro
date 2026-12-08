@@ -18,14 +18,23 @@ import { softwareApplicationJsonLd } from "../content/structured-data";
   jsonLd={[softwareApplicationJsonLd(), faqJsonLd(homeFaq)]}
   whatsappContext="home"
 >
-  <PracticeHero />
-  <Specialties />
-  <FeatureTour />
-  <FinanceSection />
-  <SecuritySection />
-  <PricingSection />
-  <FaqSection items={homeFaq} />
-  <div class="pt-20 md:pt-28">
-    <FinalCta />
+  <!-- The hero's practice switch drives the whole page: sections below follow it through `data-show`. -->
+  <div class="contents" data-practice-root>
+    <PracticeHero />
+    <Specialties />
+    <FeatureTour />
+    <FinanceSection />
+    <SecuritySection />
+    <PricingSection />
+    <FaqSection items={homeFaq} />
+    <div class="pt-20 md:pt-28">
+      <FinalCta>
+        <Fragment slot="title">
+          <span data-show="both">10 dias para usar o Hofclin na sua clínica</span>
+          <span data-show="odonto">10 dias para testar o prontuário odontológico</span>
+          <span data-show="hof">10 dias para testar o prontuário de harmonização</span>
+        </Fragment>
+      </FinalCta>
+    </div>
   </div>
 </Base>

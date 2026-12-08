@@ -56,7 +56,7 @@ const assurances = [
                 </h3>
                 {highlighted && <span class="chip bg-sand-soft px-3 py-1 text-xs text-sand-ink">Com financeiro</span>}
               </div>
-              <p class="mt-2 text-sm text-charcoal">{plan.tagline}</p>
+              <p class="mt-2 text-sm text-balance text-charcoal">{plan.tagline}</p>
 
               <p class="mt-8 flex items-baseline gap-1.5">
                 <span class="text-lg font-medium">R$</span>
@@ -91,15 +91,17 @@ const assurances = [
       {
         assurances.map((item, index) => (
           <li class:list={["flex flex-col gap-2 py-6", stripCell[index]]}>
-            <Icon name={item.icon} size={20} class="text-sand-deep" />
-            <span class="text-[15px] font-semibold">{item.title}</span>
+            <span class="flex items-center gap-2.5 text-[15px] font-semibold">
+              <Icon name={item.icon} size={20} class="shrink-0 text-sand-deep" />
+              {item.title}
+            </span>
             <span class="text-sm text-pretty text-charcoal">{item.text}</span>
           </li>
         ))
       }
     </ul>
 
-    <p class="mt-8 max-w-3xl text-sm leading-relaxed text-pretty text-charcoal">
+    <p class="mt-8 max-w-[68ch] text-sm leading-relaxed text-pretty text-charcoal">
       Durante o teste você usa o plano escolhido sem cadastrar cartão. Se cadastrar o cartão durante o teste, a primeira
       cobrança acontece no fim dos 10 dias. Se o teste terminar sem cartão, a clínica fica em modo somente leitura (seus
       dados continuam disponíveis para consulta) até o cartão ser cadastrado, e a cobrança é feita na hora. Cancelando em

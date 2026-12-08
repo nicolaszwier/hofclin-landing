@@ -6,21 +6,24 @@ import PatientRecord from "../record/PatientRecord.astro";
 /**
  * Home hero. The visitor says what the clinic does and the record below recomposes:
  * both maps for "As duas", one map otherwise. Radios carry the state, so it works without JS;
- * the script only adds the view transition.
+ * the script only lets the recomposed panes settle in.
+ * Order: headline, subtitle, CTA, then the question sitting on the record's top edge.
+ * The page wraps its sections in `data-practice-root`, so the choice reaches past the hero.
  */
 const options = [
   { value: "odonto", label: "Odontologia", short: "Odonto", icon: "tooth" },
   { value: "hof", label: "Harmonização", short: "HOF", icon: "face" },
   { value: "both", label: "As duas", short: "As duas", icon: null },
 ] as const;
+// The radios' accessible name carries the full and the short label, so voice control matches what phones show.
 ---
 
-<section class="px-3 pt-2 md:px-4" aria-labelledby="hero-titulo" data-practice-root>
-  <div class="hero-band rounded-[28px] pb-[168px] md:rounded-[40px] md:pb-[248px]">
+<section class="px-3 pt-2 md:px-4" aria-labelledby="hero-titulo">
+  <div class="hero-band rounded-[28px] pb-[106px] md:rounded-[40px] md:pb-[176px]">
     <div class="container-page flex flex-col items-center pt-12 text-center md:pt-16">
       <h1 id="hero-titulo" class="text-display text-balance">Odontologia e harmonização no mesmo prontuário</h1>
 
-      <div class="hero-sub mt-6 grid max-w-3xl text-lg text-pretty text-ink/75 md:text-xl" aria-live="polite">
+      <div class="hero-sub mt-5 grid max-w-3xl text-base text-pretty sm:mt-6 sm:text-lg text-ink/75 md:text-xl">
         <p class="sub-both">
           O odontograma e o faceograma ficam na mesma ficha, com uma anamnese e uma agenda para os dois. Ao abrir o
           paciente, você vê tudo o que foi feito na boca e no rosto.
@@ -35,13 +38,18 @@ const options = [
         </p>
       </div>
 
-      <fieldset class="practice-switch mt-9 w-full max-w-[34rem]">
+      <div class="mt-8 flex flex-col items-center gap-3">
+        <CtaButton placement="hero" />
+        <p class="text-sm text-ink/70">Sem cartão de crédito · Você só paga se decidir continuar</p>
+      </div>
+
+      <fieldset class="practice-switch relative z-10 mt-9 w-full max-w-[34rem] md:mt-12">
         <legend class="mx-auto mb-3 text-[15px] font-medium text-ink/80">O que a sua clínica faz?</legend>
         <div class="seg">
           {
             options.map((option) => (
               <label class="seg-option">
-                <input type="radio" name="pratica" value={option.value} checked={option.value === "both"} aria-label={option.label} class="seg-input" />
+                <input type="radio" name="pratica" value={option.value} checked={option.value === "both"} aria-label={option.short === option.label ? option.label : `${option.label} (${option.short})`} class="seg-input" />
                 {option.icon && <Icon name={option.icon} size={18} class="seg-icon" />}
                 <span class="hidden sm:inline">{option.label}</span>
                 <span class="sm:hidden">{option.short}</span>
@@ -50,16 +58,14 @@ const options = [
           }
           <span class="seg-thumb" aria-hidden="true"></span>
         </div>
+        <!-- Screen readers hear what changed in the record; the script fills it on change. -->
+        <p class="sr-only" role="status" data-practice-status></p>
       </fieldset>
-
-      <div class="mt-8 flex flex-col items-center gap-3">
-        <CtaButton placement="hero" />
-        <p class="text-sm text-ink/70">Sem cartão de crédito · Você só paga se decidir continuar</p>
-      </div>
     </div>
   </div>
 
-  <div class="container-page relative -mt-[136px] md:-mt-[208px]">
+  <!-- The record's top edge meets the middle of the switch track, so the question sits on the record it changes. -->
+  <div class="hero-record container-page relative -mt-[136px] md:-mt-[208px]">
     <PatientRecord />
   </div>
 </section>
@@ -68,6 +74,10 @@ const options = [
   /* All three subtitles share one cell, so the switch below never moves when the text changes. */
   .hero-sub > p {
     grid-area: 1 / 1;
+  }
+  /* The patient bar clears the lower half of the switch track that overlaps the sheet. */
+  .hero-record :global(.record > figcaption) {
+    padding-top: 46px;
   }
   .practice-switch {
     border: 0;
@@ -146,6 +156,9 @@ const options = [
     transform: translateX(200%);
   }
   @media (min-width: 768px) {
+    .hero-record :global(.record > figcaption) {
+      padding-top: 52px;
+    }
     .seg-option {
       min-height: 52px;
       font-size: 16px;
@@ -155,13 +168,21 @@ const options = [
 
 <script>
   // The checked radio already recomposes the record through CSS on the same frame.
-  // This only lets the recomposed record settle in, without holding the page back.
+  // This announces the change to screen readers and lets the recomposed record settle in.
   const root = document.querySelector<HTMLElement>("[data-practice-root]");
+  // Only the record animates; other sections that follow the choice simply swap.
   if (root) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const targets = root.querySelectorAll<HTMLElement>(".rec-panes, .rec-history");
+    const status = root.querySelector<HTMLElement>("[data-practice-status]");
+    const messages: Record<string, string> = {
+      both: "Prontuário com odontograma e faceograma.",
+      odonto: "Prontuário só com o odontograma.",
+      hof: "Prontuário só com o faceograma.",
+    };
     root.querySelectorAll<HTMLInputElement>('input[name="pratica"]').forEach((input) =>
       input.addEventListener("change", () => {
+        if (status) status.textContent = messages[input.value] ?? "";
         if (reduceMotion.matches) return;
         targets.forEach((el) =>
           el.animate(

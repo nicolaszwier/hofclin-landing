@@ -41,7 +41,7 @@ const columns = [
     {/* Same markup as SectionHeading; one heading per practice state. */}
     <div class="flex max-w-2xl flex-col gap-4">
       <h2 id="especialidades-titulo" class="text-heading text-balance">
-        <span data-show="both">Cada mapa funciona sozinho</span>
+        <span data-show="both">Uma área ou as duas, no mesmo prontuário</span>
         {columns.map((column) => <span data-show={column.area}>{column.heading}</span>)}
       </h2>
       <p class="text-lg text-pretty text-charcoal" data-show="both">

@@ -25,9 +25,9 @@ const statusChip: Record<string, string> = {
 };
 
 const products = [
-  { product: "Toxina botulínica tipo A", lot: "TB-48213", expiry: "08/2027", note: "Reconstituída em 02/10" },
-  { product: "Ácido hialurônico 1 ml", lot: "HA-55187", expiry: "03/2028", note: "Malar E/D" },
-  { product: "Ácido hialurônico 1 ml", lot: "HA-55120", expiry: "02/2028", note: "Lábios" },
+  { product: "Toxina botulínica tipo\u00a0A", lot: "TB-48213", expiry: "08/2027", note: "Reconstituída em 02/10" },
+  { product: "Ácido hialurônico 1\u00a0ml", lot: "HA-55187", expiry: "03/2028", note: "Malar E/D" },
+  { product: "Ácido hialurônico 1\u00a0ml", lot: "HA-55120", expiry: "02/2028", note: "Lábios" },
 ];
 
 const areaTag = {
@@ -88,7 +88,7 @@ const areaTag = {
     <div class="rec-pane rec-hof">
       <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span class="flex items-center gap-2 text-[15px] font-semibold"><Icon name="face" size={18} class="text-sand-deep" /> Faceograma</span>
-        <span class="text-[13px] text-charcoal">Planejado e aplicado</span>
+        <span class="text-[13px] text-charcoal"><Dotted text="42 U de toxina · 2 ml de ácido hialurônico" /></span>
       </div>
       <div class="rec-pane-body">
         <div class="rec-pane-main">
@@ -117,13 +117,14 @@ const areaTag = {
           {
             products.map((item) => (
               <li class="border-b border-hairline py-2.5 last:border-0">
-                <span class="flex items-center justify-between gap-3">
-                  <span class="truncate text-[13px] font-medium">{item.product}</span>
+                {/* Text wraps rather than truncates (lot and expiry are the point); the expiry chip keeps its corner. */}
+                <span class="flex items-start justify-between gap-3">
+                  <span class="min-w-0 text-[13px] leading-snug font-medium">{item.product}</span>
                   <span class="chip shrink-0 bg-cream text-charcoal">Val. {item.expiry}</span>
                 </span>
-                <span class="mt-0.5 flex justify-between gap-3 text-xs text-charcoal">
+                <span class="mt-0.5 flex flex-wrap justify-between gap-x-3 text-xs text-charcoal">
                   <span class="tabular-nums">Lote {item.lot}</span>
-                  <span class="truncate">{item.note}</span>
+                  <span>{item.note}</span>
                 </span>
               </li>
             ))
@@ -173,11 +174,6 @@ const areaTag = {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  /* Product lots only show when the faceograma has the record to itself. */
-  .rec-products {
-    display: none;
-  }
-
   @media (min-width: 768px) {
     .rec-pane {
       padding: 24px 32px 28px;
@@ -210,9 +206,6 @@ const areaTag = {
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 40px;
       align-items: start;
-    }
-    .rec-products {
-      display: block;
     }
   }
 </style>

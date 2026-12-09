@@ -52,7 +52,7 @@ const rows = days[practice];
     {
       rows.map((item) =>
         "closed" in item ? (
-          <li class="flex items-center gap-3 border-b border-hairline bg-cloud px-4 py-2.5 last:border-0">
+          <li class="flex items-center gap-3 max-[359px]:gap-2 border-b border-hairline bg-cloud px-4 max-[359px]:px-3 py-2.5 last:border-0">
             <span class="w-10 shrink-0 text-xs font-semibold tabular-nums text-charcoal">{item.time}</span>
             <span class="h-8 w-1 shrink-0 rounded-full border border-dashed border-hairline-strong" />
             <span class="flex min-w-0 flex-1 flex-col">
@@ -61,7 +61,7 @@ const rows = days[practice];
             </span>
           </li>
         ) : (
-          <li class="flex items-center gap-3 border-b border-hairline px-4 py-2.5 last:border-0">
+          <li class="flex items-center gap-3 max-[359px]:gap-2 border-b border-hairline px-4 max-[359px]:px-3 py-2.5 last:border-0">
             <span class="w-10 shrink-0 text-xs font-semibold tabular-nums">{item.time}</span>
             <span class:list={["h-8 w-1 shrink-0 rounded-full", item.area === "hof" ? "bg-sand" : "bg-hairline-strong"]} />
             <span class="flex min-w-0 flex-1 flex-col">

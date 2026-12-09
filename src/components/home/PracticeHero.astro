@@ -44,7 +44,11 @@ const options = [
 
       <div class="mt-6 flex flex-col items-center gap-3 sm:mt-8">
         <CtaButton placement="hero" />
-        <p class="text-sm text-ink/70">Sem cartão de crédito · Você só paga se decidir continuar</p>
+        {/* The price sits about 13 phone screens down; the reassurance line already talks about paying, so the shortcut lives here. */}
+        <p class="text-sm text-balance text-ink/70">
+          Sem cartão de crédito · Você só paga se decidir <span class="whitespace-nowrap">continuar ·</span>{" "}
+          <a href="#precos" class="py-2 whitespace-nowrap text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">Ver preços</a>
+        </p>
       </div>
 
       <fieldset data-fab-clear class="practice-switch relative z-10 mt-7 w-full max-w-[34rem] sm:mt-9 md:mt-12">

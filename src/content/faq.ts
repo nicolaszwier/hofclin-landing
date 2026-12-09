@@ -34,6 +34,18 @@ const team: FaqItem = {
     "Sim. O administrador convida dentistas e secretárias por e-mail, e cada pessoa entra com uma função e permissões próprias. Uma secretária pode cuidar da agenda e dos orçamentos sem ver o prontuário clínico, por exemplo.",
 };
 
+const hofOnly: FaqItem = {
+  question: "O Hofclin serve para quem faz só harmonização?",
+  answer:
+    "Serve. O faceograma, a agenda, a anamnese e os orçamentos funcionam para quem trabalha só com harmonização orofacial, inclusive para quem atende sem equipe. O odontograma fica à disposição se um dia a clínica atender odontologia.",
+};
+
+const odontoOnly: FaqItem = {
+  question: "O Hofclin serve para quem faz só odontologia?",
+  answer:
+    "Serve. O odontograma, a agenda, a anamnese e os orçamentos funcionam para qualquer clínica odontológica. O faceograma fica à disposição para quando a clínica fizer harmonização orofacial.",
+};
+
 export const homeFaq: FaqItem[] = [
   noCard,
   trialEnd,
@@ -72,16 +84,8 @@ export const homeFaq: FaqItem[] = [
     answer:
       "Quando a assinatura termina, por cancelamento ou por falta prolongada de pagamento, a clínica continua com acesso para exportar os dados por 60 dias, e enviamos por e-mail um passo a passo da exportação.",
   },
-  {
-    question: "O Hofclin serve para quem faz só harmonização?",
-    answer:
-      "Serve. O faceograma, a agenda, a anamnese e os orçamentos funcionam para quem trabalha só com harmonização orofacial, inclusive para quem atende sem equipe. O odontograma fica à disposição se um dia a clínica atender odontologia.",
-  },
-  {
-    question: "O Hofclin serve para quem faz só odontologia?",
-    answer:
-      "Serve. O odontograma, a agenda, a anamnese e os orçamentos funcionam para qualquer clínica odontológica. O faceograma fica à disposição para quando a clínica fizer harmonização orofacial.",
-  },
+  hofOnly,
+  odontoOnly,
   team,
   {
     question: "Funciona no tablet?",
@@ -89,6 +93,15 @@ export const homeFaq: FaqItem[] = [
       "Funciona no navegador, sem instalar nada, e foi pensado para o tablet na cadeira e o computador da recepção. O paciente assina a anamnese e o atendimento no próprio tablet, com o dedo ou a caneta.",
   },
   security,
+];
+
+/**
+ * Home only: when the hero's practice switch picks one specialty, its "serve para quem faz só…" question
+ * moves to the top of the list (CSS `data-show`, same text, so the FAQPage JSON-LD keeps one copy).
+ */
+export const homeFaqLead: { show: "odonto" | "hof"; item: FaqItem }[] = [
+  { show: "hof", item: hofOnly },
+  { show: "odonto", item: odontoOnly },
 ];
 
 export const odontologiaFaq: FaqItem[] = [

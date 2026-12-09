@@ -8,11 +8,24 @@ import { type WhatsAppContext, whatsappLink } from "../config/whatsapp";
 /** Zero-JS accordion. The page passes the same items to faqJsonLd() for FAQPage markup. */
 interface Props {
   items: FaqItem[];
+  /**
+   * Questions shown first for one practice state (home only). The same item stays in its normal place for
+   * the other states, so each question appears once on screen whatever the switch says.
+   */
+  lead?: { show: "odonto" | "hof"; item: FaqItem }[];
   title?: string;
   whatsappContext?: WhatsAppContext;
 }
 
-const { items, title = "Dúvidas frequentes", whatsappContext = "home" } = Astro.props;
+const { items, lead = [], title = "Dúvidas frequentes", whatsappContext = "home" } = Astro.props;
+const states = ["both", "odonto", "hof"] as const;
+const rows = [
+  ...lead.map(({ show, item }) => ({ item, show: show as string | undefined })),
+  ...items.map((item) => {
+    const led = lead.find((entry) => entry.item === item);
+    return { item, show: led ? states.filter((state) => state !== led.show).join(" ") : undefined };
+  }),
+];
 const whatsapp = whatsappLink(whatsappContext);
 ---
 
@@ -44,8 +57,8 @@ const whatsapp = whatsappLink(whatsappContext);
     </div>
     <div class="divide-y divide-hairline rounded-[var(--radius-card-lg)] border border-hairline bg-white px-6 md:px-8">
       {
-        items.map((item) => (
-          <details class="group">
+        rows.map(({ item, show }) => (
+          <details class="group" data-show={show}>
             <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-base font-medium [&::-webkit-details-marker]:hidden">
               <h3 class="text-balance">{item.question}</h3>
               <Icon name="chevron-down" size={20} class="mt-0.5 shrink-0 text-charcoal transition-transform group-open:rotate-180" />

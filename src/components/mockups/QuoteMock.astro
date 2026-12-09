@@ -5,6 +5,9 @@ import Icon from "../Icon.astro";
  * Recreation of a Quote with its public link, the link's view stamp, and WhatsApp share. Fictional data.
  * It is Marina's quote from her avaliação on 04/09 (see sample-patient.ts), built from her plan, so every
  * item matches the record: canal 16, resinas 26 and 36, and the toxin and filler applied later.
+ * The preview's "today" is the agenda's, 16/10: she opened the link twice and approved it on 05/09.
+ * Both labels are the app's own: "Aprovado em dd/mm", and the short "Visualizado N×" the patient record
+ * shows (once a quote is approved its validity no longer matters, so it is not shown).
  * `practice` keeps the items of that specialty; "both" carries the whole plan. Totals must add up.
  */
 interface Props {
@@ -47,10 +50,10 @@ const { items, total } = quotes[practice];
 <div class:list={["mock-card overflow-hidden", className]}>
   <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-hairline px-4 py-3">
     <span class="pill-tag"><Icon name="receipt" size={15} class="text-sand-deep" /> Orçamento nº 0142</span>
-    <span class="text-xs text-charcoal">Válido até 04/10</span>
+    <span class="text-xs text-charcoal">Aprovado em 05/09</span>
   </div>
-  {/* The app's carimbo for the public link, in its own format; it never says "Não visualizado". */}
-  <p class="flex px-4 pt-2"><span class="chip bg-cloud text-charcoal">Visualizado 2× — última vez há 3 horas</span></p>
+  {/* The app's view count for the public link, in its own format; it never says "Não visualizado". */}
+  <p class="flex px-4 pt-2"><span class="chip bg-cloud text-charcoal">Visualizado 2×</span></p>
   <ul class="px-4">
     {
       items.map((item) => (

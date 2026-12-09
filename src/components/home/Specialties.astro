@@ -101,6 +101,13 @@ const columns = [
     padding: 40px 0 0;
     border: 0;
   }
+  /* Phones, both specialties: the hero record just showed both maps, so the columns keep their text and links and
+     drop the previews (about 840px); the specialty pages carry the same previews. One specialty keeps its preview. */
+  @media (max-width: 639px) {
+    :global([data-practice-root]:has(input[name="pratica"][value="both"]:checked)) .spec-mock {
+      display: none;
+    }
+  }
   @media (min-width: 1024px) {
     /* What happens over time and the links on the left, the preview on the right, in the site's 5fr / 7fr split. */
     :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-article {

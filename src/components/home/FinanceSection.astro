@@ -52,7 +52,9 @@ const points = [
     </div>
     <div class="relative overflow-hidden rounded-[var(--radius-card-lg)] bg-cream px-4 pt-6 pb-8 sm:px-12 sm:pt-14 sm:pb-12" aria-hidden="true">
       <FinanceMock class="relative z-10 w-full sm:w-[88%]" />
-      <CostCalcMock class="relative z-20 mt-4 w-full sm:-mt-8 sm:ml-auto sm:w-[80%] sm:rotate-[2deg]" />
+      {/* The cost calculation follows the practice switch; "As duas" keeps the harmonização example. */}
+      <div data-show="both hof"><CostCalcMock practice="hof" class="relative z-20 mt-4 w-full sm:-mt-8 sm:ml-auto sm:w-[80%] sm:rotate-[2deg]" /></div>
+      <div data-show="odonto"><CostCalcMock practice="odonto" class="relative z-20 mt-4 w-full sm:-mt-8 sm:ml-auto sm:w-[80%] sm:rotate-[2deg]" /></div>
     </div>
   </div>
 </section>

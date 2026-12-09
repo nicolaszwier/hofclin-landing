@@ -1,7 +1,11 @@
 ---
 import Icon from "../Icon.astro";
 
-/** Recreation of a saved Cost calculation. Fictional data. */
+/**
+ * Recreation of a saved Cost calculation. Fictional data, but the arithmetic is the app's:
+ * preço sugerido = custo × (1 + margem) ÷ (1 − impostos − taxa), so
+ * (412 + 180 + 96) × 1,35 ÷ (1 − 0,049) = R$ 976,66. Change an input, recompute the price.
+ */
 interface Props {
   class?: string;
 }
@@ -12,7 +16,7 @@ const lines = [
   { label: "Insumos (seringa, agulhas, anestésico)", value: "412,00" },
   { label: "Mão de obra", value: "180,00" },
   { label: "Custos fixos rateados", value: "96,00" },
-  { label: "Taxa do cartão · crédito 3x", value: "4,9%" },
+  { label: "Taxa da maquininha · crédito 3x", value: "4,9%" },
   { label: "Margem desejada", value: "35%" },
 ];
 ---
@@ -34,6 +38,6 @@ const lines = [
   </ul>
   <div class="m-3 flex items-center justify-between rounded-xl bg-sand-soft px-3 py-2.5">
     <span class="text-xs font-medium text-sand-ink">Preço sugerido</span>
-    <span class="text-base font-semibold tabular-nums">R$ 1.190,00</span>
+    <span class="text-base font-semibold tabular-nums">R$ 976,66</span>
   </div>
 </div>

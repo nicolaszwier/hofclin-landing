@@ -57,7 +57,7 @@ export const faceDoses = [
 ] as const;
 
 export const historyEntries: { date: string; area: Area; title: string; detail: string }[] = [
-  { date: "16/10", area: "odonto", title: "Restauração em resina · 26", detail: "Face O concluída · canal no 16, sessão 1 de 3" },
+  { date: "16/10", area: "odonto", title: "Resina no 26 e canal no 16", detail: "Face O concluída · canal na sessão 1 de 3" },
   { date: "02/10", area: "hof", title: "Toxina botulínica · frontal, glabela, periorbital", detail: "42 U · lote TB-48213 · reconstituída em 02/10" },
   { date: "18/09", area: "hof", title: "Ácido hialurônico · malar E/D e lábios", detail: "2 ml · lotes HA-55187 e HA-55120 · foto do rótulo anexada" },
   { date: "04/09", area: "odonto", title: "Avaliação e plano de tratamento", detail: "Canal no 16, resinas no 26 e no 36" },

@@ -3,7 +3,9 @@ import Icon from "../Icon.astro";
 
 /**
  * Recreation of a Quote with its public link, the link's view stamp, and WhatsApp share. Fictional data.
- * `practice` picks items a clinic of that kind would quote; "both" mixes the two specialties.
+ * It is Marina's quote from her avaliação on 04/09 (see sample-patient.ts), built from her plan, so every
+ * item matches the record: canal 16, resinas 26 and 36, and the toxin and filler applied later.
+ * `practice` keeps the items of that specialty; "both" carries the whole plan. Totals must add up.
  */
 interface Props {
   practice?: "both" | "odonto" | "hof";
@@ -15,25 +17,26 @@ const { practice = "both", class: className } = Astro.props;
 const quotes = {
   both: {
     items: [
-      { label: "Restauração em resina", where: "Dente 26", value: "280,00" },
-      { label: "Clareamento caseiro", where: "Arcada superior", value: "950,00" },
+      { label: "Tratamento de canal", where: "Dente 16", value: "1.100,00" },
+      { label: "Restauração em resina", where: "Dentes 26 e 36", value: "600,00" },
       { label: "Toxina botulínica", where: "Terço superior", value: "1.400,00" },
+      { label: "Ácido hialurônico 2 ml", where: "Malar E/D e lábios", value: "2.600,00" },
     ],
-    total: "2.630,00",
+    total: "5.700,00",
   },
   odonto: {
     items: [
-      { label: "Restauração em resina", where: "Dente 26", value: "280,00" },
-      { label: "Restauração em resina", where: "Dente 36", value: "320,00" },
-      { label: "Clareamento caseiro", where: "Arcada superior", value: "950,00" },
+      { label: "Tratamento de canal", where: "Dente 16", value: "1.100,00" },
+      { label: "Restauração em resina", where: "Dente 26 · face O", value: "280,00" },
+      { label: "Restauração em resina", where: "Dente 36 · faces O e M", value: "320,00" },
     ],
-    total: "1.550,00",
+    total: "1.700,00",
   },
   hof: {
     items: [
       { label: "Toxina botulínica", where: "Terço superior", value: "1.400,00" },
-      { label: "Ácido hialurônico 1 ml", where: "Lábios", value: "1.300,00" },
       { label: "Ácido hialurônico 1 ml", where: "Malar E/D", value: "1.300,00" },
+      { label: "Ácido hialurônico 1 ml", where: "Lábios", value: "1.300,00" },
     ],
     total: "4.000,00",
   },
@@ -44,7 +47,7 @@ const { items, total } = quotes[practice];
 <div class:list={["mock-card overflow-hidden", className]}>
   <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-hairline px-4 py-3">
     <span class="pill-tag"><Icon name="receipt" size={15} class="text-sand-deep" /> Orçamento nº 0142</span>
-    <span class="text-xs text-charcoal">Válido até 15/11</span>
+    <span class="text-xs text-charcoal">Válido até 04/10</span>
   </div>
   {/* The app's carimbo for the public link, in its own format; it never says "Não visualizado". */}
   <p class="flex px-4 pt-2"><span class="chip bg-cloud text-charcoal">Visualizado 2× — última vez há 3 horas</span></p>

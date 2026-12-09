@@ -6,6 +6,8 @@ import { type WhatsAppContext, whatsappLink } from "../config/whatsapp";
  * Floating WhatsApp entry, bottom-right. The prefilled message depends on the page.
  * A speech bubble opens beside it while the footer is on screen, unless closed on this page view.
  * Phones get a 48px button 12px from the edges, so it covers less of the full-width content.
+ * Below 768px it also steps aside (fades out, untappable) while it would sit on a tap target:
+ * a button (`.btn`) in the main content or anything marked `data-fab-clear`, like the practice switch.
  */
 interface Props {
   context: WhatsAppContext;
@@ -58,7 +60,7 @@ const { number, message, href } = whatsappLink(context);
     href={href}
     target="_blank"
     rel="noopener"
-    class="pointer-events-auto flex size-12 shrink-0 md:size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[var(--shadow-button)] transition-[background-color,transform] duration-200 hover:scale-105 hover:bg-whatsapp-hover"
+    class="pointer-events-auto flex size-12 shrink-0 md:size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[var(--shadow-button)] transition-[background-color,transform,opacity,translate,visibility] duration-200 motion-reduce:transition-none hover:scale-105 hover:bg-whatsapp-hover"
     aria-label="Conversar com o Hofclin pelo WhatsApp"
     data-whatsapp
     data-whatsapp-number={number}
@@ -77,6 +79,12 @@ const { number, message, href } = whatsappLink(context);
 <style>
   .whatsapp-dock {
     bottom: calc(12px + var(--consent-offset));
+  }
+  .whatsapp-dock[data-tucked] [data-whatsapp-placement="floating"] {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 8px;
+    pointer-events: none;
   }
   @media (min-width: 768px) {
     .whatsapp-dock {
@@ -102,12 +110,51 @@ const { number, message, href } = whatsappLink(context);
     // scroll position or a banner closed later never changes the footer's intersection.
     let footerOnScreen = false;
     const update = () =>
-      setOpen(footerOnScreen && window.scrollY > window.innerHeight && !dismissed && consentBanner?.hidden !== false);
+      setOpen(
+        footerOnScreen &&
+          window.scrollY > window.innerHeight &&
+          !dismissed &&
+          consentBanner?.hidden !== false &&
+          !dock.hasAttribute("data-tucked"),
+      );
     new IntersectionObserver(([entry]) => {
       footerOnScreen = entry.isIntersecting;
       update();
     }).observe(footer);
     window.addEventListener("scroll", update, { passive: true });
+
+    // Phones: the button steps aside while it overlaps a tap target, so a thumb aimed at the
+    // practice switch or a Trial CTA never opens WhatsApp instead. Checked once per frame.
+    const floating = dock.querySelector<HTMLElement>('[data-whatsapp-placement="floating"]');
+    const phone = window.matchMedia("(max-width: 767px)");
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("main .btn, [data-fab-clear]"));
+    let frame = 0;
+    const tuck = () => {
+      frame = 0;
+      if (!floating) return;
+      let covered = false;
+      if (phone.matches) {
+        // The button's layout box (offsets ignore the tuck's translate), padded 8px: the margin
+        // a thumb needs between two targets.
+        const dockBox = dock.getBoundingClientRect();
+        const left = dockBox.left + floating.offsetLeft - 8;
+        const top = dockBox.top + floating.offsetTop - 8;
+        const bottom = top + floating.offsetHeight + 16;
+        covered = targets.some((target) => {
+          const box = target.getBoundingClientRect();
+          return box.width > 0 && box.right > left && box.bottom > top && box.top < bottom;
+        });
+      }
+      dock.toggleAttribute("data-tucked", covered);
+      update(); // the bubble never points at a button that stepped aside
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(tuck);
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    document.addEventListener("change", schedule);
+    tuck();
 
     dock.addEventListener("click", (event) => {
       const target = event.target as Element;

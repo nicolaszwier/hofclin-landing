@@ -31,7 +31,7 @@ const security: FaqItem = {
 const team: FaqItem = {
   question: "Posso cadastrar minha equipe?",
   answer:
-    "Sim. O administrador convida dentistas e secretárias por e-mail, e cada pessoa entra com uma função e permissões próprias. Uma secretária pode cuidar da agenda e dos orçamentos sem ver o prontuário clínico, por exemplo.",
+    "Sim. O administrador convida dentistas e secretárias por e-mail, e cada pessoa entra com uma função e permissões próprias. Uma secretária pode cuidar da agenda e dos orçamentos sem ver o prontuário clínico, por exemplo. O Standard inclui até 3 usuários e o Pro até 6, contando os convites ainda não aceitos. Se a clínica precisar de mais, fale com a gente.",
 };
 
 const hofOnly: FaqItem = {
@@ -55,9 +55,14 @@ export const homeFaq: FaqItem[] = [
       "Você cadastra a clínica com nome e CNPJ, e um checklist na tela inicial mostra o que configurar: dados da clínica, procedimentos, modelo de anamnese e equipe. A clínica já começa com um modelo de anamnese pronto, e com um procedimento cadastrado você marca o primeiro horário.",
   },
   {
+    question: "Dá para trazer os pacientes do sistema que eu uso hoje?",
+    answer:
+      "Dá. A gente importa os seus pacientes do sistema que você usa hoje: é só falar com a gente pelo WhatsApp. Se preferir cadastrar por conta própria, o cadastro pede só o nome e o telefone, e o resto, como CPF e data de nascimento, você completa depois.",
+  },
+  {
     question: "Qual a diferença entre os planos Standard e Pro?",
     answer:
-      "O Standard tem agenda, prontuário digital com odontograma, faceograma e anamnese, orçamentos, insights e agenda no celular via iCal. O Pro tem tudo isso e mais o módulo financeiro: vendas, parcelas, contas, caixa, despesas, fechamento do dia, inadimplentes e a calculadora de custos.",
+      "O Standard tem agenda, prontuário digital com odontograma, faceograma e anamnese, orçamentos, insights e agenda no celular via iCal, para até 3 usuários. O Pro tem tudo isso e mais o módulo financeiro (vendas, parcelas, contas, caixa, despesas, fechamento do dia, inadimplentes e a calculadora de custos), para até 6 usuários.",
   },
   {
     question: "Posso testar o plano Pro?",

@@ -36,7 +36,7 @@ const columns = [
 ] as const;
 ---
 
-<section class="border-y border-hairline bg-cream py-20 md:py-28" aria-labelledby="especialidades-titulo">
+<section class="spec-section border-y border-hairline bg-cream py-20 md:py-28" aria-labelledby="especialidades-titulo">
   <div class="container-page">
     {/* Same markup as SectionHeading; one heading per practice state. */}
     <div class="flex max-w-2xl flex-col gap-4">
@@ -101,10 +101,11 @@ const columns = [
     padding: 40px 0 0;
     border: 0;
   }
-  /* Phones, both specialties: the hero record just showed both maps, so the columns keep their text and links and
-     drop the previews (about 840px); the specialty pages carry the same previews. One specialty keeps its preview. */
+  /* Phones, both specialties: the hero record has just shown both maps and the history that joins them, so the
+     section would only restate it (about 1,000px of text). It steps out; the nav menu and the footer still lead to
+     the specialty pages. Picking one specialty brings the section back with its preview. */
   @media (max-width: 639px) {
-    :global([data-practice-root]:has(input[name="pratica"][value="both"]:checked)) .spec-mock {
+    :global([data-practice-root]:has(input[name="pratica"][value="both"]:checked)) .spec-section {
       display: none;
     }
   }

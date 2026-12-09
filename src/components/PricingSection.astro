@@ -66,7 +66,7 @@ const assurances = [
               <p class="mt-1 text-sm text-charcoal">Renovação mensal automática</p>
 
               <ul class="mt-8 flex flex-1 flex-col gap-3 text-[15px]">
-                {plan.features.map((feature) => (
+                {[`Até ${plan.memberLimit} usuários na clínica`, ...plan.features].map((feature) => (
                   <li class="flex gap-3">
                     <Icon name="check" size={18} class="mt-0.5 shrink-0 text-sand-deep" />
                     <span>{feature}</span>
@@ -106,7 +106,7 @@ const assurances = [
       cobrança acontece no fim dos 10 dias. Se o teste terminar sem cartão, a clínica fica em modo somente leitura (seus
       dados continuam disponíveis para consulta) até o cartão ser cadastrado, e a cobrança é feita na hora. Cancelando em
       até 7 dias após a primeira cobrança, devolvemos o valor integral; depois disso, o acesso continua até o fim do
-      período pago, sem reembolso. Valores em reais, por clínica. Condições completas nos <a
+      período pago, sem reembolso. Valores em reais, por clínica; cada usuário é uma pessoa com acesso, seja dentista, secretária ou administrador, e convites pendentes também contam. Para mais de 6 usuários, fale com a gente. Condições completas nos <a
         href="/termos"
         class="text-ink underline underline-offset-2">Termos de Uso</a
       >.

@@ -10,6 +10,7 @@ target_fingerprint: "sha256:c48c62a0cb105f571db6b6ea8ff2e563dec8e2a73b301514b0b7
 target_path: /Users/nicolaszwierzykowski/Documents/Source/hofclin-landing/src/pages/index.astro
 timestamp: 2026-12-08T18-40-57Z
 slug: src-pages-index-astro
+closed: true
 ---
 Method: dual-agent (A: design review · B: detector + browser overlay)
 

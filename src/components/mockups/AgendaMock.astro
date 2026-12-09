@@ -2,26 +2,45 @@
 import Icon from "../Icon.astro";
 
 /**
- * Recreation of one dentist's agenda for a day, with a pré-cadastro booked by name and
- * phone only and a closed slot. Fictional data.
+ * Recreation of one professional's agenda for a day, with a pré-cadastro booked by name and
+ * phone only and a closed slot. Fictional data; Marina's 16/10 visit matches her record (resina no 26 and
+ * canal session 1 on 16). `practice` picks the day a clinic of that kind would have.
  */
 interface Props {
+  practice?: "both" | "odonto" | "hof";
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { practice = "both", class: className } = Astro.props;
 
 type Row =
   | { time: string; patient: string; procedure: string; area: "odonto" | "hof"; status: "Atendido" | "Agendado"; lead?: boolean }
   | { time: string; closed: string };
 
-const rows: Row[] = [
-  { time: "08:30", patient: "Marina Alves", procedure: "Avaliação", area: "odonto", status: "Atendido" },
-  { time: "11:00", patient: "Carla Mendes", procedure: "Toxina botulínica", area: "hof", status: "Agendado" },
-  { time: "12:00", closed: "Almoço" },
-  { time: "14:00", patient: "Rafael Costa", procedure: "Preenchimento labial", area: "hof", status: "Agendado" },
-  { time: "15:30", patient: "Lucas Andrade", procedure: "Avaliação", area: "odonto", status: "Agendado", lead: true },
-];
+const days: Record<"both" | "odonto" | "hof", Row[]> = {
+  both: [
+    { time: "08:30", patient: "Marina Alves", procedure: "Restauração · 26", area: "odonto", status: "Atendido" },
+    { time: "11:00", patient: "Carla Mendes", procedure: "Toxina botulínica", area: "hof", status: "Agendado" },
+    { time: "12:00", closed: "Almoço" },
+    { time: "14:00", patient: "Rafael Costa", procedure: "Preenchimento labial", area: "hof", status: "Agendado" },
+    { time: "15:30", patient: "Lucas Andrade", procedure: "Avaliação", area: "odonto", status: "Agendado", lead: true },
+  ],
+  odonto: [
+    { time: "08:30", patient: "Marina Alves", procedure: "Restauração · 26", area: "odonto", status: "Atendido" },
+    { time: "10:00", patient: "Carla Mendes", procedure: "Profilaxia", area: "odonto", status: "Atendido" },
+    { time: "12:00", closed: "Almoço" },
+    { time: "14:00", patient: "Rafael Costa", procedure: "Clareamento caseiro", area: "odonto", status: "Agendado" },
+    { time: "15:30", patient: "Lucas Andrade", procedure: "Avaliação", area: "odonto", status: "Agendado", lead: true },
+  ],
+  hof: [
+    { time: "08:30", patient: "Carla Mendes", procedure: "Toxina botulínica", area: "hof", status: "Atendido" },
+    { time: "10:00", patient: "Beatriz Lima", procedure: "Retorno da toxina", area: "hof", status: "Atendido" },
+    { time: "12:00", closed: "Almoço" },
+    { time: "14:00", patient: "Rafael Costa", procedure: "Preenchimento labial", area: "hof", status: "Agendado" },
+    { time: "15:30", patient: "Lucas Andrade", procedure: "Avaliação", area: "hof", status: "Agendado", lead: true },
+  ],
+};
+const rows = days[practice];
 ---
 
 <div class:list={["mock-card overflow-hidden", className]}>

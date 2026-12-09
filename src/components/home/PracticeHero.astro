@@ -20,30 +20,34 @@ const options = [
 
 <section class="px-3 pt-2 md:px-4" aria-labelledby="hero-titulo">
   <div class="hero-band rounded-[28px] pb-[106px] md:rounded-[40px] md:pb-[176px]">
-    <div class="container-page flex flex-col items-center pt-12 text-center md:pt-16">
+    <div class="container-page flex flex-col items-center pt-10 text-center sm:pt-12 md:pt-16">
       <h1 id="hero-titulo" class="text-display text-balance">Odontologia e harmonização no mesmo prontuário</h1>
 
-      <div class="hero-sub mt-5 grid max-w-3xl text-base text-pretty sm:mt-6 sm:text-lg text-ink/75 md:text-xl">
+      <div class="hero-sub mt-4 grid max-w-3xl text-base text-pretty sm:mt-6 sm:text-lg text-ink/75 md:text-xl">
+        {/* Phones drop the part in `hidden sm:inline` so each subtitle stays near three lines and the switch rises. */}
         <p class="sub-both">
-          O odontograma e o faceograma ficam na mesma ficha, com uma anamnese e uma agenda para os dois. Ao abrir o
-          paciente, você vê tudo o que foi feito na boca e no rosto.
+          O odontograma e o faceograma ficam na mesma ficha, com uma anamnese e uma agenda para os dois.<span
+            class="hidden sm:inline"> Ao abrir o paciente, você vê tudo o que foi feito na boca e no rosto.</span
+          >
         </p>
         <p class="sub-odonto">
-          Odontograma por dente e face, tratamentos em várias sessões e orçamento por dente. Quando a clínica fizer
-          harmonização, o faceograma já está lá.
+          Odontograma por dente e face, tratamentos em várias sessões e orçamento por dente.<span class="hidden sm:inline">
+            Quando a clínica fizer harmonização, o faceograma já está lá.</span
+          >
         </p>
         <p class="sub-hof">
-          Você marca regiões, pontos e doses no rosto do paciente, vê o planejado e o aplicado no mesmo mapa e registra a
-          marca, o lote e a validade de cada produto.
+          Você marca regiões, pontos e doses no rosto do paciente<span class="hidden sm:inline"
+            >, vê o planejado e o aplicado no mesmo mapa</span
+          > e registra a marca, o lote e a validade de cada produto.
         </p>
       </div>
 
-      <div class="mt-8 flex flex-col items-center gap-3">
+      <div class="mt-6 flex flex-col items-center gap-3 sm:mt-8">
         <CtaButton placement="hero" />
         <p class="text-sm text-ink/70">Sem cartão de crédito · Você só paga se decidir continuar</p>
       </div>
 
-      <fieldset class="practice-switch relative z-10 mt-9 w-full max-w-[34rem] md:mt-12">
+      <fieldset class="practice-switch relative z-10 mt-7 w-full max-w-[34rem] sm:mt-9 md:mt-12">
         <legend class="mx-auto mb-3 text-[15px] font-medium text-ink/80">O que a sua clínica faz?</legend>
         <div class="seg">
           {
@@ -175,6 +179,8 @@ const options = [
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const targets = root.querySelectorAll<HTMLElement>(".rec-panes, .rec-history");
     const status = root.querySelector<HTMLElement>("[data-practice-status]");
+    const switchEl = root.querySelector<HTMLElement>(".practice-switch");
+    const phone = window.matchMedia("(max-width: 639px)");
     const messages: Record<string, string> = {
       both: "Prontuário com odontograma e faceograma.",
       odonto: "Prontuário só com o odontograma.",
@@ -183,6 +189,16 @@ const options = [
     root.querySelectorAll<HTMLInputElement>('input[name="pratica"]').forEach((input) =>
       input.addEventListener("change", () => {
         if (status) status.textContent = messages[input.value] ?? "";
+        // Phones: the recomposed panes start below the fold, so bring the switch up under the sticky
+        // header. The switch stays in view (to try another answer) and the record fills the screen below it.
+        if (phone.matches && switchEl) {
+          const panes = root.querySelector<HTMLElement>(".rec-panes");
+          if (panes && panes.getBoundingClientRect().top > window.innerHeight * 0.6) {
+            const header = document.querySelector<HTMLElement>("[data-nav]")?.offsetHeight ?? 64;
+            const top = switchEl.getBoundingClientRect().top + window.scrollY - header - 12;
+            window.scrollTo({ top, behavior: reduceMotion.matches ? "instant" : "smooth" });
+          }
+        }
         if (reduceMotion.matches) return;
         targets.forEach((el) =>
           el.animate(

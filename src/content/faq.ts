@@ -73,6 +73,11 @@ export const homeFaq: FaqItem[] = [
       "Quando a assinatura termina, por cancelamento ou por falta prolongada de pagamento, a clínica continua com acesso para exportar os dados por 60 dias, e enviamos por e-mail um passo a passo da exportação.",
   },
   {
+    question: "O Hofclin serve para quem faz só harmonização?",
+    answer:
+      "Serve. O faceograma, a agenda, a anamnese e os orçamentos funcionam para quem trabalha só com harmonização orofacial, inclusive para quem atende sem equipe. O odontograma fica à disposição se um dia a clínica atender odontologia.",
+  },
+  {
     question: "O Hofclin serve para quem faz só odontologia?",
     answer:
       "Serve. O odontograma, a agenda, a anamnese e os orçamentos funcionam para qualquer clínica odontológica. O faceograma fica à disposição para quando a clínica fizer harmonização orofacial.",

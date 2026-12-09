@@ -1,18 +1,44 @@
 ---
 import Icon from "../Icon.astro";
 
-/** Recreation of a Quote with its public link, the link's view stamp, and WhatsApp share. Fictional data. */
+/**
+ * Recreation of a Quote with its public link, the link's view stamp, and WhatsApp share. Fictional data.
+ * `practice` picks items a clinic of that kind would quote; "both" mixes the two specialties.
+ */
 interface Props {
+  practice?: "both" | "odonto" | "hof";
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { practice = "both", class: className } = Astro.props;
 
-const items = [
-  { label: "Restauração em resina", where: "Dente 26", value: "280,00" },
-  { label: "Clareamento caseiro", where: "Arcada superior", value: "950,00" },
-  { label: "Toxina botulínica", where: "Terço superior", value: "1.400,00" },
-];
+const quotes = {
+  both: {
+    items: [
+      { label: "Restauração em resina", where: "Dente 26", value: "280,00" },
+      { label: "Clareamento caseiro", where: "Arcada superior", value: "950,00" },
+      { label: "Toxina botulínica", where: "Terço superior", value: "1.400,00" },
+    ],
+    total: "2.630,00",
+  },
+  odonto: {
+    items: [
+      { label: "Restauração em resina", where: "Dente 26", value: "280,00" },
+      { label: "Restauração em resina", where: "Dente 36", value: "320,00" },
+      { label: "Clareamento caseiro", where: "Arcada superior", value: "950,00" },
+    ],
+    total: "1.550,00",
+  },
+  hof: {
+    items: [
+      { label: "Toxina botulínica", where: "Terço superior", value: "1.400,00" },
+      { label: "Ácido hialurônico 1 ml", where: "Lábios", value: "1.300,00" },
+      { label: "Ácido hialurônico 1 ml", where: "Malar E/D", value: "1.300,00" },
+    ],
+    total: "4.000,00",
+  },
+} as const;
+const { items, total } = quotes[practice];
 ---
 
 <div class:list={["mock-card overflow-hidden", className]}>
@@ -37,7 +63,7 @@ const items = [
   </ul>
   <div class="flex items-center justify-between px-4 py-3">
     <span class="text-xs text-charcoal">Total</span>
-    <span class="text-base font-semibold tabular-nums">R$ 2.630,00</span>
+    <span class="text-base font-semibold tabular-nums">R$ {total}</span>
   </div>
   <div class="flex gap-2 border-t border-hairline bg-cream px-4 py-3">
     <span class="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-hairline-strong bg-white py-1.5 text-[11px] font-medium">

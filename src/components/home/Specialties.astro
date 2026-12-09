@@ -5,6 +5,8 @@ import ApplicationMock from "../mockups/ApplicationMock.astro";
 
 /**
  * The two specialties side by side: each works on its own, and they share the patient's history.
+ * The record above already shows the maps, so this section only adds what happens over time:
+ * a treatment across sessions, and planned against applied doses. No checklist repeats the record.
  * On the home page it follows the practice switch: one specialty takes the whole section, with its
  * own heading and a pointer to the other (via `data-area` and `data-show`, CSS only).
  */
@@ -15,12 +17,7 @@ const columns = [
     title: "Odontologia",
     heading: "Prontuário odontológico, dente a dente",
     other: { question: "A clínica também faz harmonização?", text: "O faceograma fica no mesmo prontuário.", href: "/harmonizacao-orofacial", label: "Conheça o prontuário de harmonização" },
-    text: "Odontograma por dente e face, com o que o paciente já tinha separado do que a clínica planejou.",
-    points: [
-      "Condições e tratamentos no mesmo mapa",
-      "Tratamentos em várias sessões, do planejado ao concluído",
-      "Registros por dente ou por região, como arcada ou boca inteira",
-    ],
+    text: "Um canal é um tratamento só, planejado no dente, e cada sessão registra o que foi feito até a conclusão. Quando o trabalho não é de um dente só, o registro é por região, como arcada ou boca inteira.",
     href: "/odontologia",
     linkLabel: "Conheça o prontuário odontológico",
     mock: "plan",
@@ -29,14 +26,9 @@ const columns = [
     icon: "face",
     area: "hof",
     title: "Harmonização orofacial",
-    heading: "Prontuário de harmonização orofacial, ponto a ponto",
+    heading: "Prontuário de harmonização, ponto a ponto",
     other: { question: "A clínica também atende odontologia?", text: "O odontograma fica no mesmo prontuário.", href: "/odontologia", label: "Conheça o prontuário odontológico" },
-    text: "Faceograma com pontos de aplicação e doses, e a rastreabilidade de cada produto aplicado.",
-    points: [
-      "Regiões, pontos e doses marcados no rosto, de frente e de perfil",
-      "O planejado e o aplicado no mesmo mapa",
-      "Marca, lote, validade e foto do rótulo de cada produto",
-    ],
+    text: "Em cada aplicação, a dose planejada e a aplicada ficam lado a lado, região por região. Se a dose mudou no atendimento, o registro mostra, sobre o mesmo mapa do plano.",
     href: "/harmonizacao-orofacial",
     linkLabel: "Conheça o prontuário de harmonização",
     mock: "trace",
@@ -49,13 +41,12 @@ const columns = [
     {/* Same markup as SectionHeading; one heading per practice state. */}
     <div class="flex max-w-2xl flex-col gap-4">
       <h2 id="especialidades-titulo" class="text-heading text-balance">
-        <span data-show="both">Odontograma para os dentes, faceograma para o rosto</span>
+        <span data-show="both">Cada mapa funciona sozinho</span>
         {columns.map((column) => <span data-show={column.area}>{column.heading}</span>)}
       </h2>
       <p class="text-lg text-pretty text-charcoal" data-show="both">
-        Cada mapa funciona sozinho. Se a clínica faz as duas coisas, os registros dos dois aparecem juntos no histórico do paciente.
+        Se a clínica faz as duas coisas, os registros dos dois aparecem juntos no histórico do paciente.
       </p>
-      {columns.map((column) => <p class="text-lg text-pretty text-charcoal" data-show={column.area}>{column.text}</p>)}
     </div>
     <div class="spec-grid mt-14 grid grid-cols-1 border-t border-hairline-strong lg:grid-cols-2">
       {
@@ -71,15 +62,7 @@ const columns = [
               <Icon name={column.icon} size={26} class="shrink-0 text-sand-deep" />
               {column.title}
             </h3>
-            <p class="max-w-lg text-lg text-pretty text-charcoal" data-show="both">{column.text}</p>
-            <ul class="spec-points flex flex-col gap-2.5 text-[15px]">
-              {column.points.map((point) => (
-                <li class="flex gap-3">
-                  <Icon name="check" size={18} class="mt-0.5 shrink-0 text-sand-deep" />
-                  {point}
-                </li>
-              ))}
-            </ul>
+            <p class="spec-text max-w-lg text-lg text-pretty text-charcoal">{column.text}</p>
             {/* A paper well on the cream section; its bottom edge crops the preview, as in the feature tour. */}
             <div class="spec-mock overflow-hidden rounded-[var(--radius-card-lg)] bg-paper px-5 pt-8 sm:px-10 md:pt-10" aria-hidden="true">
               <div class="mx-auto max-w-[480px] translate-y-5">
@@ -119,7 +102,7 @@ const columns = [
     border: 0;
   }
   @media (min-width: 1024px) {
-    /* Points and links on the left, the preview on the right, in the site's 5fr / 7fr split. */
+    /* What happens over time and the links on the left, the preview on the right, in the site's 5fr / 7fr split. */
     :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-article {
       display: grid;
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -127,7 +110,7 @@ const columns = [
       column-gap: 80px;
       row-gap: 32px;
     }
-    :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-points {
+    :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-text {
       grid-area: 1 / 1;
     }
     :global([data-practice-root]:has(input[name="pratica"]:is([value="odonto"], [value="hof"]):checked)) .spec-links {

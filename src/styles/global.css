@@ -201,6 +201,8 @@
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--color-ink);
+    /* A pill reads as one label; it never wraps inside its outline. */
+    white-space: nowrap;
   }
 
   .mock-card {
@@ -327,6 +329,16 @@
     [data-practice-root]:not([data-practice]):has(input[name="pratica"][value="hof"]:checked)
   )
   :is(.rec-odonto, .rec-tag-odonto, [data-area="odonto"]) {
+  display: none;
+}
+
+/*
+ * Anything below the hero that follows the choice carries `data-show` with the states it belongs to
+ * ("both", "odonto", "hof", space-separated). Outside the home page there is no root, so it all shows.
+ */
+[data-practice-root]:has(input[name="pratica"][value="odonto"]:checked) [data-show]:not([data-show~="odonto"]),
+[data-practice-root]:has(input[name="pratica"][value="hof"]:checked) [data-show]:not([data-show~="hof"]),
+[data-practice-root]:has(input[name="pratica"][value="both"]:checked) [data-show]:not([data-show~="both"]) {
   display: none;
 }
 

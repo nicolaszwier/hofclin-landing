@@ -31,59 +31,107 @@ const security: FaqItem = {
 const team: FaqItem = {
   question: "Posso cadastrar minha equipe?",
   answer:
-    "Sim. O administrador convida dentistas e secretárias por e-mail, e cada pessoa entra com uma função e permissões próprias. Uma secretária pode cuidar da agenda e dos orçamentos sem ver o prontuário clínico, por exemplo.",
+    "Sim. O administrador convida dentistas e secretárias por e-mail, e cada pessoa entra com uma função e permissões próprias. Uma secretária pode cuidar da agenda e dos orçamentos sem ver o prontuário clínico, por exemplo. O Standard inclui até 3 usuários e o Pro até 6, contando os convites ainda não aceitos. Se a clínica precisar de mais, fale com a gente.",
 };
 
-export const homeFaq: FaqItem[] = [
-  noCard,
-  trialEnd,
+const hofOnly: FaqItem = {
+  question: "O Hofclin serve para quem faz só harmonização?",
+  answer:
+    "Serve. O faceograma, a agenda, a anamnese e os orçamentos funcionam para quem trabalha só com harmonização orofacial, inclusive para quem atende sem equipe. O odontograma fica à disposição se um dia a clínica atender odontologia.",
+};
+
+const odontoOnly: FaqItem = {
+  question: "O Hofclin serve para quem faz só odontologia?",
+  answer:
+    "Serve. O odontograma, a agenda, a anamnese e os orçamentos funcionam para qualquer clínica odontológica. O faceograma fica à disposição para quando a clínica fizer harmonização orofacial.",
+};
+
+const importPatients: FaqItem = {
+  question: "Dá para trazer os pacientes do sistema que eu uso hoje?",
+  answer:
+    "Dá. A gente importa os seus pacientes do sistema que você usa hoje: é só falar com a gente pelo WhatsApp. Se preferir cadastrar por conta própria, o cadastro pede só o nome e o telefone, e o resto, como CPF e data de nascimento, você completa depois.",
+};
+
+/**
+ * The home FAQ in four labelled groups (each group a short list, so the visitor scans labels, not 15 rows).
+ * `homeFaq` flattens them for the FAQPage JSON-LD.
+ */
+export const homeFaqGroups: { title: string; items: FaqItem[] }[] = [
   {
-    question: "Quanto trabalho dá para começar?",
-    answer:
-      "Você cadastra a clínica com nome e CNPJ, e um checklist na tela inicial mostra o que configurar: dados da clínica, procedimentos, modelo de anamnese e equipe. A clínica já começa com um modelo de anamnese pronto, e com um procedimento cadastrado você marca o primeiro horário.",
+    title: "Para começar",
+    items: [
+      noCard,
+      importPatients,
+    {
+      question: "Quanto trabalho dá para começar?",
+      answer:
+        "Você cadastra a clínica com nome e CNPJ, e um checklist na tela inicial mostra o que configurar: dados da clínica, procedimentos, modelo de anamnese e equipe. A clínica já começa com um modelo de anamnese pronto, e com um procedimento cadastrado você marca o primeiro horário.",
+    },
+      team,
+    {
+      question: "Funciona no tablet?",
+      answer:
+        "Funciona no navegador, sem instalar nada, e foi pensado para o tablet na cadeira e o computador da recepção. O paciente assina a anamnese e o atendimento no próprio tablet, com o dedo ou a caneta.",
+    },
+    ],
   },
   {
-    question: "Qual a diferença entre os planos Standard e Pro?",
-    answer:
-      "O Standard tem agenda, prontuário digital com odontograma, faceograma e anamnese, orçamentos, insights e agenda no celular via iCal. O Pro tem tudo isso e mais o módulo financeiro: vendas, parcelas, contas, caixa, despesas, fechamento do dia, inadimplentes e a calculadora de custos.",
+    title: "Especialidades",
+    items: [hofOnly, odontoOnly],
   },
   {
-    question: "Posso testar o plano Pro?",
-    answer:
-      "Sim. Escolha \"Testar o Pro grátis\" e o seu teste de 10 dias começa no Pro, com o financeiro liberado. Ao cadastrar o cartão, você escolhe o plano que quer assinar, Standard ou Pro.",
+    title: "Planos e cobrança",
+    items: [
+    {
+      question: "Qual a diferença entre os planos Standard e Pro?",
+      answer:
+        "O Standard tem agenda, prontuário digital com odontograma, faceograma e anamnese, orçamentos, insights e agenda no celular via iCal, para até 3 usuários. O Pro tem tudo isso e mais o módulo financeiro (vendas, parcelas, contas, caixa, despesas, fechamento do dia, inadimplentes e a calculadora de custos), para até 6 usuários.",
+    },
+    {
+      question: "Posso testar o plano Pro?",
+      answer:
+        "Sim. Escolha \"Testar o Pro grátis\" e o seu teste de 10 dias começa no Pro, com o financeiro liberado. Ao cadastrar o cartão, você escolhe o plano que quer assinar, Standard ou Pro.",
+    },
+      trialEnd,
+    {
+      question: "Como funciona a garantia de 7 dias?",
+      answer:
+        "Se você cancelar em até 7 dias corridos depois da primeira cobrança, devolvemos o valor integral dessa cobrança. Depois desse prazo, o cancelamento interrompe a renovação e o acesso continua até o fim do período já pago, sem reembolso.",
+    },
+    {
+      question: "Como faço para cancelar?",
+      answer:
+        "O administrador da clínica cancela pelo próprio Hofclin, em Configurações → Assinatura, sem precisar falar com ninguém. A assinatura renova todo mês automaticamente até ser cancelada.",
+    },
+    {
+      question: "E se o pagamento não for aprovado?",
+      answer:
+        "Avisamos você antes de qualquer bloqueio. Se o pagamento não for regularizado, o acesso completo da clínica fica suspenso até a regularização. Não cobramos multa nem juros por atraso.",
+    },
+    ],
   },
   {
-    question: "Como funciona a garantia de 7 dias?",
-    answer:
-      "Se você cancelar em até 7 dias corridos depois da primeira cobrança, devolvemos o valor integral dessa cobrança. Depois desse prazo, o cancelamento interrompe a renovação e o acesso continua até o fim do período já pago, sem reembolso.",
+    title: "Seus dados",
+    items: [
+      security,
+    {
+      question: "O que acontece com os meus dados se eu cancelar?",
+      answer:
+        "Quando a assinatura termina, por cancelamento ou por falta prolongada de pagamento, a clínica continua com acesso para exportar os dados por 60 dias, e enviamos por e-mail um passo a passo da exportação.",
+    },
+    ],
   },
-  {
-    question: "Como faço para cancelar?",
-    answer:
-      "O administrador da clínica cancela pelo próprio Hofclin, em Configurações → Assinatura, sem precisar falar com ninguém. A assinatura renova todo mês automaticamente até ser cancelada.",
-  },
-  {
-    question: "E se o pagamento não for aprovado?",
-    answer:
-      "Avisamos você antes de qualquer bloqueio. Se o pagamento não for regularizado, o acesso completo da clínica fica suspenso até a regularização. Não cobramos multa nem juros por atraso.",
-  },
-  {
-    question: "O que acontece com os meus dados se eu cancelar?",
-    answer:
-      "Quando a assinatura termina, por cancelamento ou por falta prolongada de pagamento, a clínica continua com acesso para exportar os dados por 60 dias, e enviamos por e-mail um passo a passo da exportação.",
-  },
-  {
-    question: "O Hofclin serve para quem faz só odontologia?",
-    answer:
-      "Serve. O odontograma, a agenda, a anamnese e os orçamentos funcionam para qualquer clínica odontológica. O faceograma fica à disposição para quando a clínica fizer harmonização orofacial.",
-  },
-  team,
-  {
-    question: "Funciona no tablet?",
-    answer:
-      "Funciona no navegador, sem instalar nada, e foi pensado para o tablet na cadeira e o computador da recepção. O paciente assina a anamnese e o atendimento no próprio tablet, com o dedo ou a caneta.",
-  },
-  security,
+];
+
+export const homeFaq: FaqItem[] = homeFaqGroups.flatMap((group) => group.items);
+
+/**
+ * Home only: when the hero's practice switch picks one specialty, its "serve para quem faz só…" question
+ * moves to the top of the first group (CSS `data-show`, same text, so the FAQPage JSON-LD keeps one copy).
+ */
+export const homeFaqLead: { show: "odonto" | "hof"; item: FaqItem }[] = [
+  { show: "hof", item: hofOnly },
+  { show: "odonto", item: odontoOnly },
 ];
 
 export const odontologiaFaq: FaqItem[] = [

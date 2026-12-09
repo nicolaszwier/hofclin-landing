@@ -1,27 +1,59 @@
 ---
 import Icon from "../Icon.astro";
 
-/** Recreation of a Quote with its public link, the link's view stamp, and WhatsApp share. Fictional data. */
+/**
+ * Recreation of a Quote with its public link, the link's view stamp, and WhatsApp share. Fictional data.
+ * It is Marina's quote from her avaliação on 04/09 (see sample-patient.ts), built from her plan, so every
+ * item matches the record: canal 16, resinas 26 and 36, and the toxin and filler applied later.
+ * The preview's "today" is the agenda's, 16/10: she opened the link twice and approved it on 05/09.
+ * Both labels are the app's own: "Aprovado em dd/mm", and the short "Visualizado N×" the patient record
+ * shows (once a quote is approved its validity no longer matters, so it is not shown).
+ * `practice` keeps the items of that specialty; "both" carries the whole plan. Totals must add up.
+ */
 interface Props {
+  practice?: "both" | "odonto" | "hof";
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { practice = "both", class: className } = Astro.props;
 
-const items = [
-  { label: "Restauração em resina", where: "Dente 26", value: "280,00" },
-  { label: "Clareamento caseiro", where: "Arcada superior", value: "950,00" },
-  { label: "Toxina botulínica", where: "Terço superior", value: "1.400,00" },
-];
+const quotes = {
+  both: {
+    items: [
+      { label: "Tratamento de canal", where: "Dente 16", value: "1.100,00" },
+      { label: "Restauração em resina", where: "Dentes 26 e 36", value: "600,00" },
+      { label: "Toxina botulínica", where: "Terço superior", value: "1.400,00" },
+      { label: "Ácido hialurônico 2 ml", where: "Malar E/D e lábios", value: "2.600,00" },
+    ],
+    total: "5.700,00",
+  },
+  odonto: {
+    items: [
+      { label: "Tratamento de canal", where: "Dente 16", value: "1.100,00" },
+      { label: "Restauração em resina", where: "Dente 26 · face O", value: "280,00" },
+      { label: "Restauração em resina", where: "Dente 36 · faces O e M", value: "320,00" },
+    ],
+    total: "1.700,00",
+  },
+  hof: {
+    items: [
+      { label: "Toxina botulínica", where: "Terço superior", value: "1.400,00" },
+      { label: "Ácido hialurônico 1 ml", where: "Malar E/D", value: "1.300,00" },
+      { label: "Ácido hialurônico 1 ml", where: "Lábios", value: "1.300,00" },
+    ],
+    total: "4.000,00",
+  },
+} as const;
+const { items, total } = quotes[practice];
 ---
 
 <div class:list={["mock-card overflow-hidden", className]}>
-  <div class="flex items-center justify-between gap-3 border-b border-hairline px-4 py-3">
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-hairline px-4 py-3">
     <span class="pill-tag"><Icon name="receipt" size={15} class="text-sand-deep" /> Orçamento nº 0142</span>
-    <span class="text-xs text-charcoal">Válido até 15/11</span>
+    <span class="text-xs text-charcoal">Aprovado em 05/09</span>
   </div>
-  {/* The app's carimbo for the public link, in its own format; it never says "Não visualizado". */}
-  <p class="flex px-4 pt-2"><span class="chip bg-cloud text-charcoal">Visualizado 2× — última vez há 3 horas</span></p>
+  {/* The app's view count for the public link, in its own format; it never says "Não visualizado". */}
+  <p class="flex px-4 pt-2"><span class="chip bg-cloud text-charcoal">Visualizado 2×</span></p>
   <ul class="px-4">
     {
       items.map((item) => (
@@ -37,14 +69,14 @@ const items = [
   </ul>
   <div class="flex items-center justify-between px-4 py-3">
     <span class="text-xs text-charcoal">Total</span>
-    <span class="text-base font-semibold tabular-nums">R$ 2.630,00</span>
+    <span class="text-base font-semibold tabular-nums">R$ {total}</span>
   </div>
   <div class="flex gap-2 border-t border-hairline bg-cream px-4 py-3">
     <span class="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-hairline-strong bg-white py-1.5 text-[11px] font-medium">
       <Icon name="link" size={13} /> Ver orçamento
     </span>
     <span class="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-hairline-strong bg-white py-1.5 text-[11px] font-medium">
-      <svg viewBox="0 0 32 32" width="13" height="13" fill="#25d366" aria-hidden="true"><circle cx="16" cy="16" r="13"></circle></svg>
+      <svg viewBox="0 0 32 32" width="13" height="13" class="fill-current text-sand-deep" aria-hidden="true"><circle cx="16" cy="16" r="13"></circle></svg>
       Enviar no WhatsApp
     </span>
   </div>

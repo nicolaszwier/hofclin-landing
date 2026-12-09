@@ -10,6 +10,11 @@ export interface Plan {
   name: string;
   /** Monthly list price in BRL. */
   price: number;
+  /**
+   * Member limit (odonto-api ADR 0072): Clinic users plus pending Invitations, whatever their roles.
+   * Shown on the plan card and in the FAQ; change all three together.
+   */
+  memberLimit: number;
   tagline: string;
   features: string[];
 }
@@ -19,6 +24,7 @@ export const plans: Plan[] = [
     key: "standard",
     name: "Standard",
     price: 99.99,
+    memberLimit: 3,
     tagline: "Agenda e prontuário para odontologia e harmonização orofacial.",
     features: [
       "Agenda com visão de dia e semana",
@@ -32,6 +38,7 @@ export const plans: Plan[] = [
     key: "pro",
     name: "Pro",
     price: 149.99,
+    memberLimit: 6,
     tagline: "Tudo do Standard, mais o financeiro da clínica.",
     features: [
       "Tudo do plano Standard",

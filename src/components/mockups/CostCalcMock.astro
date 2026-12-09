@@ -1,32 +1,59 @@
 ---
 import Icon from "../Icon.astro";
 
-/** Recreation of a saved Cost calculation. Fictional data. */
+/**
+ * Recreation of a saved Cost calculation. Fictional data, but the arithmetic is the app's:
+ * preço sugerido = custo × (1 + margem) ÷ (1 − impostos − taxa). Change an input, recompute the price.
+ * `practice` picks a procedure a clinic of that kind would price:
+ * - hof: (412 + 180 + 96) × 1,35 ÷ (1 − 0,049) = R$ 976,66
+ * - odonto: (38 + 90 + 60) × 1,35 ÷ (1 − 0,049) = R$ 266,88 (the quote charges R$ 280 for a one-face resina)
+ */
 interface Props {
+  practice?: "odonto" | "hof";
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { practice = "hof", class: className } = Astro.props;
 
-const lines = [
-  { label: "Insumos (seringa, agulhas, anestésico)", value: "412,00" },
-  { label: "Mão de obra", value: "180,00" },
-  { label: "Custos fixos rateados", value: "96,00" },
-  { label: "Taxa do cartão · crédito 3x", value: "4,9%" },
-  { label: "Margem desejada", value: "35%" },
-];
+const fee = { label: "Taxa da maquininha · crédito 3x", value: "4,9%" };
+const margin = { label: "Margem desejada", value: "35%" };
+const calculations = {
+  hof: {
+    procedure: "Preenchimento labial",
+    lines: [
+      { label: "Insumos (seringa, agulhas, anestésico)", value: "412,00" },
+      { label: "Mão de obra", value: "180,00" },
+      { label: "Custos fixos rateados", value: "96,00" },
+      fee,
+      margin,
+    ],
+    price: "976,66",
+  },
+  odonto: {
+    procedure: "Restauração em resina · 1 face",
+    lines: [
+      { label: "Insumos (resina, adesivo, ácido)", value: "38,00" },
+      { label: "Mão de obra", value: "90,00" },
+      { label: "Custos fixos rateados", value: "60,00" },
+      fee,
+      margin,
+    ],
+    price: "266,88",
+  },
+} as const;
+const { procedure, lines, price } = calculations[practice];
 ---
 
 <div class:list={["mock-card overflow-hidden", className]}>
-  <div class="flex items-center justify-between gap-3 border-b border-hairline px-4 py-3">
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-hairline px-4 py-3">
     <span class="pill-tag"><Icon name="calculator" size={15} class="text-sand-deep" /> Cálculo de custo</span>
-    <span class="truncate text-xs text-charcoal">Preenchimento labial</span>
+    <span class="truncate text-xs text-charcoal">{procedure}</span>
   </div>
   <ul class="px-4 pt-1">
     {
       lines.map((line) => (
         <li class="flex items-center justify-between gap-3 border-b border-hairline py-2 text-[11px]">
-          <span class="truncate text-charcoal">{line.label}</span>
+          <span class="min-w-0 leading-snug text-charcoal">{line.label}</span>
           <span class="shrink-0 font-medium tabular-nums">{line.value.includes("%") ? line.value : `R$ ${line.value}`}</span>
         </li>
       ))
@@ -34,6 +61,6 @@ const lines = [
   </ul>
   <div class="m-3 flex items-center justify-between rounded-xl bg-sand-soft px-3 py-2.5">
     <span class="text-xs font-medium text-sand-ink">Preço sugerido</span>
-    <span class="text-base font-semibold tabular-nums">R$ 1.190,00</span>
+    <span class="text-base font-semibold tabular-nums">R$ {price}</span>
   </div>
 </div>

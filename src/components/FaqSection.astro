@@ -8,11 +8,31 @@ import { type WhatsAppContext, whatsappLink } from "../config/whatsapp";
 /** Zero-JS accordion. The page passes the same items to faqJsonLd() for FAQPage markup. */
 interface Props {
   items: FaqItem[];
+  /** Optional labelled groups (home). When given they replace the flat list on screen; `items` still feeds callers' JSON-LD. */
+  groups?: { title: string; items: FaqItem[] }[];
+  /**
+   * Questions shown first for one practice state (home only). The same item stays in its normal place for
+   * the other states, so each question appears once on screen whatever the switch says.
+   */
+  lead?: { show: "odonto" | "hof"; item: FaqItem }[];
   title?: string;
   whatsappContext?: WhatsAppContext;
 }
 
-const { items, title = "Dúvidas frequentes", whatsappContext = "home" } = Astro.props;
+const { items, groups, lead = [], title = "Dúvidas frequentes", whatsappContext = "home" } = Astro.props;
+const states = ["both", "odonto", "hof"] as const;
+// A led item hides in its usual place in the state that leads it, so it is on screen once.
+const toRow = (item: FaqItem) => {
+  const led = lead.find((entry) => entry.item === item);
+  return { item, show: led ? states.filter((state) => state !== led.show).join(" ") : undefined };
+};
+const leadRows = lead.map(({ show, item }) => ({ item, show: show as string | undefined }));
+const sections = (groups ?? [{ title: undefined as string | undefined, items }]).map((group, index) => ({
+  title: group.title,
+  rows: [...(index === 0 ? leadRows : []), ...group.items.map(toRow)],
+}));
+// Questions sit one level under their group label when there are groups.
+const Question = groups ? "h4" : "h3";
 const whatsapp = whatsappLink(whatsappContext);
 ---
 
@@ -42,16 +62,23 @@ const whatsapp = whatsappLink(whatsappContext);
         )
       }
     </div>
-    <div class="divide-y divide-hairline rounded-[var(--radius-card-lg)] border border-hairline bg-white px-6 md:px-8">
+    <div class="flex flex-col gap-10">
       {
-        items.map((item) => (
-          <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-medium [&::-webkit-details-marker]:hidden">
-              <h3 class="text-pretty">{item.question}</h3>
-              <Icon name="chevron-down" size={20} class="mt-0.5 shrink-0 text-charcoal transition-transform group-open:rotate-180" />
-            </summary>
-            <p class="mt-3 pr-8 text-[15px] leading-relaxed text-charcoal">{item.answer}</p>
-          </details>
+        sections.map((section) => (
+          <div>
+            {section.title && <h3 class="mb-3 text-[15px] font-semibold">{section.title}</h3>}
+            <div class="divide-y divide-hairline rounded-[var(--radius-card-lg)] border border-hairline bg-white px-6 md:px-8">
+              {section.rows.map(({ item, show }) => (
+                <details class="group" data-show={show}>
+                  <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-base font-medium [&::-webkit-details-marker]:hidden">
+                    <Question class="text-balance">{item.question}</Question>
+                    <Icon name="chevron-down" size={20} class="mt-0.5 shrink-0 text-charcoal transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p class="-mt-2 pr-8 pb-5 text-[15px] leading-relaxed text-charcoal">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
         ))
       }
     </div>

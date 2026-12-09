@@ -25,9 +25,9 @@ const statusChip: Record<string, string> = {
 };
 
 const products = [
-  { product: "Toxina botulínica tipo A", lot: "TB-48213", expiry: "08/2027", note: "Reconstituída em 02/10" },
-  { product: "Ácido hialurônico 1 ml", lot: "HA-55187", expiry: "03/2028", note: "Malar E/D" },
-  { product: "Ácido hialurônico 1 ml", lot: "HA-55120", expiry: "02/2028", note: "Lábios" },
+  { product: "Toxina botulínica tipo\u00a0A", lot: "TB-48213", expiry: "08/2027", note: "Reconstituída em 02/10" },
+  { product: "Ácido hialurônico 1\u00a0ml", lot: "HA-55187", expiry: "03/2028", note: "Malar E/D" },
+  { product: "Ácido hialurônico 1\u00a0ml", lot: "HA-55120", expiry: "02/2028", note: "Lábios" },
 ];
 
 const areaTag = {
@@ -45,7 +45,7 @@ const areaTag = {
     <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-sand-soft text-sm font-semibold text-sand-ink" aria-hidden="true">
       {samplePatient.initials}
     </span>
-    <span class="flex min-w-0 flex-col">
+    <span class="flex min-w-0 flex-[1_1_12rem] flex-col">
       <span class="text-base font-semibold tracking-[-0.02em] md:text-lg">{samplePatient.name}</span>
       <span class="text-[13px] text-charcoal"><Dotted text={`${samplePatient.age} anos · paciente desde ${samplePatient.since} · dados fictícios`} /></span>
     </span>
@@ -59,13 +59,14 @@ const areaTag = {
     <div class="rec-pane rec-odonto">
       <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span class="flex items-center gap-2 text-[15px] font-semibold"><Icon name="tooth" size={18} class="text-sand-deep" /> Odontograma</span>
-        <span class="text-[13px] text-charcoal"><Dotted text="1 concluído · 2 planejados" /></span>
+        <span class="text-[13px] text-charcoal"><Dotted text="1 concluído · 1 em andamento · 1 planejado" /></span>
       </div>
       <div class="rec-pane-body">
         <div class="rec-pane-main">
           <OdontogramChart />
           <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-charcoal">
             <span class="flex items-center gap-1.5"><span class="size-3 rounded-[3px] border border-dashed border-sand-deep bg-sand-soft"></span>Planejado</span>
+            <span class="flex items-center gap-1.5"><span class="flex size-3 items-center justify-center rounded-[3px] border border-sand-deep bg-sand-soft"><span class="size-1.5 rounded-[1px] bg-sand-deep"></span></span>Em andamento</span>
             <span class="flex items-center gap-1.5"><span class="size-3 rounded-[3px] bg-sand-deep"></span>Concluído</span>
             <span class="flex items-center gap-1.5"><span class="size-3 rounded-[3px] border border-charcoal bg-cloud"></span>Condição</span>
           </div>
@@ -87,13 +88,13 @@ const areaTag = {
     <div class="rec-pane rec-hof">
       <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span class="flex items-center gap-2 text-[15px] font-semibold"><Icon name="face" size={18} class="text-sand-deep" /> Faceograma</span>
-        <span class="text-[13px] text-charcoal">Planejado e aplicado</span>
+        <span class="text-[13px] text-charcoal"><Dotted text="42 U de toxina · 2 ml de ácido hialurônico" /></span>
       </div>
       <div class="rec-pane-body">
         <div class="rec-pane-main">
           <div class="rec-face grid grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] items-center gap-5">
             <FaceogramChart class="rec-face-chart" />
-            <ul class="flex flex-col gap-2">
+            <ul class="rec-doses flex flex-col gap-2">
               {
                 faceDoses.map((row) => (
                   <li class="flex items-center justify-between gap-2 rounded-lg bg-cream px-3 py-2 text-[13px]">
@@ -116,13 +117,14 @@ const areaTag = {
           {
             products.map((item) => (
               <li class="border-b border-hairline py-2.5 last:border-0">
-                <span class="flex items-center justify-between gap-3">
-                  <span class="truncate text-[13px] font-medium">{item.product}</span>
+                {/* Text wraps rather than truncates (lot and expiry are the point); the expiry chip keeps its corner. */}
+                <span class="flex items-start justify-between gap-3">
+                  <span class="min-w-0 text-[13px] leading-snug font-medium">{item.product}</span>
                   <span class="chip shrink-0 bg-cream text-charcoal">Val. {item.expiry}</span>
                 </span>
-                <span class="mt-0.5 flex justify-between gap-3 text-xs text-charcoal">
+                <span class="mt-0.5 flex flex-wrap justify-between gap-x-3 text-xs text-charcoal">
                   <span class="tabular-nums">Lote {item.lot}</span>
-                  <span class="truncate">{item.note}</span>
+                  <span>{item.note}</span>
                 </span>
               </li>
             ))
@@ -168,13 +170,10 @@ const areaTag = {
   }
   .rec-pane-body {
     display: grid;
+    /* minmax(0, …) lets the track shrink below its content, so chips never push past the sheet. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  /* Product lots only show when the faceograma has the record to itself. */
-  .rec-products {
-    display: none;
-  }
-
   @media (min-width: 768px) {
     .rec-pane {
       padding: 24px 32px 28px;
@@ -208,13 +207,25 @@ const areaTag = {
       gap: 40px;
       align-items: start;
     }
-    .rec-products {
-      display: block;
-    }
   }
 </style>
 
 <style is:global>
+  /* Phones, both specialties: each pane keeps its chart, legend and meta line (which already sums the list), and
+     drops its detail list: procedures by tooth, doses by region, products with lot and expiry. The history below still
+     proves one record. Picking one specialty, or a wider screen, brings the lists back. */
+  @media (max-width: 639px) {
+    [data-practice-root]:has(input[name="pratica"][value="both"]:checked) :is(.rec-pane-side, .rec-doses) {
+      display: none;
+    }
+  }
+  /* Phones, both specialties: the history keeps the two latest visits plus the shared anamnese row,
+     the one proof that both specialties live in one record, so the record stays near two screens. */
+  @media (max-width: 639px) {
+    [data-practice-root]:has(input[name="pratica"][value="both"]:checked) .rec-history li:nth-child(n + 3):not([data-area="shared"]) {
+      display: none;
+    }
+  }
   /* One pane left: it spans the record. */
   :is(
       [data-practice="odonto"],

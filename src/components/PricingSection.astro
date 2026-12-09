@@ -3,6 +3,8 @@ import CtaButton from "./CtaButton.astro";
 import Icon from "./Icon.astro";
 import SectionHeading from "./SectionHeading.astro";
 import { formatPrice, plans } from "../config/plans";
+import { site } from "../config/site";
+import { whatsappLink } from "../config/whatsapp";
 
 /**
  * Price, renewal, cancellation and Trial-end shown together, in legible type
@@ -13,6 +15,9 @@ interface Props {
 }
 
 const { placement = "pricing" } = Astro.props;
+// Switching cost is the first objection of a clinic already on another system; the answer sits where it commits.
+const importLink = whatsappLink("importacao");
+const contactLink = whatsappLink("home");
 
 /** Rules between the guarantees: one column on phones, two by two, then one row of four. */
 const stripCell = [
@@ -56,7 +61,7 @@ const assurances = [
                 </h3>
                 {highlighted && <span class="chip bg-sand-soft px-3 py-1 text-xs text-sand-ink">Com financeiro</span>}
               </div>
-              <p class="mt-2 text-sm text-charcoal">{plan.tagline}</p>
+              <p class="mt-2 text-sm text-balance text-charcoal">{plan.tagline}</p>
 
               <p class="mt-8 flex items-baseline gap-1.5">
                 <span class="text-lg font-medium">R$</span>
@@ -66,7 +71,7 @@ const assurances = [
               <p class="mt-1 text-sm text-charcoal">Renovação mensal automática</p>
 
               <ul class="mt-8 flex flex-1 flex-col gap-3 text-[15px]">
-                {plan.features.map((feature) => (
+                {[`Até ${plan.memberLimit} usuários na clínica`, ...plan.features].map((feature) => (
                   <li class="flex gap-3">
                     <Icon name="check" size={18} class="mt-0.5 shrink-0 text-sand-deep" />
                     <span>{feature}</span>
@@ -91,20 +96,57 @@ const assurances = [
       {
         assurances.map((item, index) => (
           <li class:list={["flex flex-col gap-2 py-6", stripCell[index]]}>
-            <Icon name={item.icon} size={20} class="text-sand-deep" />
-            <span class="text-[15px] font-semibold">{item.title}</span>
+            <span class="flex items-center gap-2.5 text-[15px] font-semibold">
+              <Icon name={item.icon} size={20} class="shrink-0 text-sand-deep" />
+              {item.title}
+            </span>
             <span class="text-sm text-pretty text-charcoal">{item.text}</span>
           </li>
         ))
       }
     </ul>
 
-    <p class="mt-8 max-w-3xl text-sm leading-relaxed text-pretty text-charcoal">
+    {
+      site.whatsapp.enabled && (
+        <p class="mt-8 text-[15px] text-pretty text-ink">
+          Já usa outro sistema? A gente importa os seus pacientes.{" "}
+          <a
+            href={importLink.href}
+            target="_blank"
+            rel="noopener"
+            class="font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+            data-whatsapp
+            data-whatsapp-number={importLink.number}
+            data-whatsapp-message={importLink.message}
+            data-whatsapp-context="importacao"
+            data-whatsapp-placement={`${placement}_importacao`}
+          >
+            Fale com a gente pelo WhatsApp
+          </a>
+        </p>
+      )
+    }
+
+    <p class="mt-6 max-w-[60ch] text-sm leading-relaxed text-pretty text-charcoal">
       Durante o teste você usa o plano escolhido sem cadastrar cartão. Se cadastrar o cartão durante o teste, a primeira
       cobrança acontece no fim dos 10 dias. Se o teste terminar sem cartão, a clínica fica em modo somente leitura (seus
       dados continuam disponíveis para consulta) até o cartão ser cadastrado, e a cobrança é feita na hora. Cancelando em
       até 7 dias após a primeira cobrança, devolvemos o valor integral; depois disso, o acesso continua até o fim do
-      período pago, sem reembolso. Valores em reais, por clínica. Condições completas nos <a
+      período pago, sem reembolso. Valores em reais, por clínica; cada usuário é uma pessoa com acesso, seja dentista, secretária ou administrador, e convites pendentes também contam. Para mais de 6 usuários, {
+        site.whatsapp.enabled ? (
+          <a
+            href={contactLink.href}
+            target="_blank"
+            rel="noopener"
+            class="text-ink underline underline-offset-2"
+            data-whatsapp
+            data-whatsapp-number={contactLink.number}
+            data-whatsapp-message={contactLink.message}
+            data-whatsapp-context="home"
+            data-whatsapp-placement={`${placement}_usuarios`}
+          >fale com a gente</a>
+        ) : "fale com a gente"
+      }. Condições completas nos <a
         href="/termos"
         class="text-ink underline underline-offset-2">Termos de Uso</a
       >.

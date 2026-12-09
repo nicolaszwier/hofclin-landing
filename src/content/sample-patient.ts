@@ -5,14 +5,14 @@
  */
 
 export type Practice = "both" | "odonto" | "hof";
-export type ToothState = "planned" | "completed" | "condition";
+export type ToothState = "planned" | "in_progress" | "completed" | "condition";
 export type Area = "odonto" | "hof" | "shared";
 
 export const samplePatient = {
   name: "Marina Alves",
   initials: "MA",
   age: 34,
-  since: "mar. 2024",
+  since: "mar.\u00a02024", // non-breaking: month and year stay on one line
 };
 
 /** FDI numbering, in chart order (patient's right on the viewer's left). */
@@ -21,7 +21,7 @@ export const lowerTeeth = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 3
 
 export const toothStates: Record<number, ToothState> = {
   11: "condition",
-  16: "planned",
+  16: "in_progress",
   26: "completed",
   36: "planned",
 };
@@ -57,9 +57,10 @@ export const faceDoses = [
 ] as const;
 
 export const historyEntries: { date: string; area: Area; title: string; detail: string }[] = [
-  { date: "16/10", area: "odonto", title: "Restauração em resina · 26", detail: "Face O · concluída nesta sessão" },
+  { date: "16/10", area: "odonto", title: "Resina no 26 e canal no 16", detail: "Face O concluída · canal na sessão 1 de 3" },
   { date: "02/10", area: "hof", title: "Toxina botulínica · frontal, glabela, periorbital", detail: "42 U · lote TB-48213 · reconstituída em 02/10" },
   { date: "18/09", area: "hof", title: "Ácido hialurônico · malar E/D e lábios", detail: "2 ml · lotes HA-55187 e HA-55120 · foto do rótulo anexada" },
-  { date: "04/09", area: "odonto", title: "Avaliação e plano de tratamento", detail: "Canal no 16, restauração no 36" },
+  { date: "04/09", area: "odonto", title: "Avaliação e plano de tratamento", detail: "Canal no 16, resinas no 26 e no 36" },
+  { date: "04/09", area: "hof", title: "Avaliação e plano de harmonização", detail: "Toxina no terço superior, ácido hialurônico em malar e lábios" },
   { date: "04/09", area: "shared", title: "Anamnese assinada no tablet", detail: "Versão 3 · vale para odontologia e harmonização" },
 ];

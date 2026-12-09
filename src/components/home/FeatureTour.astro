@@ -1,6 +1,5 @@
 ---
 import Icon, { type IconName } from "../Icon.astro";
-import SectionHeading from "../SectionHeading.astro";
 import AnamnesisMock from "../mockups/AnamnesisMock.astro";
 import AgendaMock from "../mockups/AgendaMock.astro";
 import QuoteMock from "../mockups/QuoteMock.astro";
@@ -24,7 +23,7 @@ const features: { id: string; icon: IconName; label: string; title: string; text
     icon: "calendar",
     label: "Agenda",
     title: "Paciente novo entra na agenda só com nome e telefone",
-    text: "O cadastro completo fica para quando ele chegar, e o prontuário avisa o que falta. A agenda mostra o dia e a semana de cada dentista, fecha horários de folga e não deixa marcar dois pacientes no mesmo horário.",
+    text: "O cadastro completo fica para quando ele chegar, e o prontuário avisa o que falta. A agenda mostra o dia e a semana de cada profissional, fecha horários de folga e não deixa marcar dois pacientes no mesmo horário.",
     mock: "agenda",
   },
   {
@@ -49,11 +48,17 @@ const features: { id: string; icon: IconName; label: string; title: string; text
 <section class="py-20 md:py-32" aria-labelledby="recursos-titulo" data-tour>
   <div class="container-page grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
     <div class="lg:sticky lg:top-32 lg:self-start">
-      <SectionHeading
-        id="recursos-titulo"
-        title="O que a recepção e o dentista usam todo dia"
-        subtitle="A anamnese assinada fica no prontuário, o tratamento planejado vira orçamento e o paciente com retorno vencido entra numa lista."
-      />
+      {/* Same markup as SectionHeading; the title follows the practice switch on the home page. */}
+      <div class="flex max-w-2xl flex-col gap-4">
+        <h2 id="recursos-titulo" class="text-heading text-balance">
+          <span data-show="both odonto">O que a recepção e o dentista usam todo dia</span>
+          <span data-show="hof">O que você usa todo dia no consultório</span>
+        </h2>
+        <p class="text-lg text-pretty text-charcoal">
+          A anamnese assinada fica no prontuário, o tratamento planejado vira orçamento e o paciente com retorno vencido entra numa
+          lista.
+        </p>
+      </div>
       <ol class="mt-10 hidden border-t border-hairline lg:block">
         {
           features.map((feature) => (
@@ -69,18 +74,29 @@ const features: { id: string; icon: IconName; label: string; title: string; text
       </ol>
     </div>
 
-    <div class="flex flex-col gap-20 md:gap-28">
+    <div class="flex flex-col gap-14 sm:gap-20 md:gap-28">
       {
         features.map((feature) => (
           <article id={`recurso-${feature.id}`} class="scroll-mt-28" data-tour-item={feature.id}>
             <h3 class="text-subheading max-w-xl text-balance">{feature.title}</h3>
             <p class="mt-3 max-w-xl text-lg text-pretty text-charcoal">{feature.text}</p>
-            <div class="mt-8 overflow-hidden rounded-[var(--radius-card-lg)] bg-cream px-5 pt-8 sm:px-10 md:pt-12" aria-hidden="true">
+            <div class="mt-8 overflow-hidden rounded-[var(--radius-card-lg)] bg-cream px-5 pt-8 max-[359px]:px-2 sm:px-10 md:pt-12" aria-hidden="true">
               {/* The well's bottom edge crops the preview; pb-5 keeps its last row visible. */}
               <div class="mx-auto max-w-[480px] translate-y-5">
                 {feature.mock === "anamnesis" && <AnamnesisMock class="pb-5" />}
-                {feature.mock === "agenda" && <AgendaMock class="pb-5" />}
-                {feature.mock === "quote" && <QuoteMock class="pb-5" />}
+                {/* Agenda and quote follow the practice switch: one preview per state, CSS picks the visible one. */}
+                {feature.mock === "agenda" &&
+                  (["both", "odonto", "hof"] as const).map((practice) => (
+                    <div data-show={practice}>
+                      <AgendaMock practice={practice} class="pb-5" />
+                    </div>
+                  ))}
+                {feature.mock === "quote" &&
+                  (["both", "odonto", "hof"] as const).map((practice) => (
+                    <div data-show={practice}>
+                      <QuoteMock practice={practice} class="pb-5" />
+                    </div>
+                  ))}
                 {feature.mock === "insights" && <InsightsMock class="pb-5" />}
               </div>
             </div>
@@ -101,11 +117,14 @@ const features: { id: string; icon: IconName; label: string; title: string; text
     font-size: 1.125rem;
     font-weight: 500;
     color: var(--color-charcoal);
-    transition: color 200ms ease;
+    transition: color 200ms ease, border-color 200ms ease;
   }
   .tour-link:hover,
   .tour-link.is-active {
     color: var(--color-ink);
+  }
+  .tour-link.is-active {
+    border-bottom-color: var(--color-ink);
   }
   .tour-link :global(.tour-icon) {
     color: var(--color-slate);

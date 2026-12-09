@@ -21,6 +21,8 @@ const TOOTH_H = 30;
 const style = (state: ToothState | undefined, patternId: string) => {
   if (state === "completed") return { fill: "#a86a2f", stroke: "#a86a2f", dash: undefined };
   if (state === "planned") return { fill: "#fbefe1", stroke: "#a86a2f", dash: "3 2.5" };
+  // In progress: the planned tooth's wash, with a solid outline and a filled mark (started, not finished).
+  if (state === "in_progress") return { fill: "#fbefe1", stroke: "#a86a2f", dash: undefined };
   if (state === "condition") return { fill: `url(#${patternId})`, stroke: "#62585a", dash: undefined };
   return { fill: "#ffffff", stroke: "#d9cbc1", dash: undefined };
 };
@@ -39,7 +41,7 @@ const narrow: Cell[] = quadrants.flatMap((row, r) =>
   row.map((tooth, i) => ({ tooth, x: 4 + i * PITCH, y: 4 + r * 58 + (r >= 2 ? 10 : 0), labelY: 4 + r * 58 + (r >= 2 ? 10 : 0) + 46 })),
 );
 
-const label = "Odontograma: dente 26 com restauração concluída, 16 e 36 com tratamento planejado, 11 com condição registrada";
+const label = "Odontograma: dente 26 com restauração concluída, 16 com tratamento em andamento, 36 com tratamento planejado, 11 com condição registrada";
 ---
 
 <div class:list={["odo-chart", className]}>
@@ -63,6 +65,7 @@ const label = "Odontograma: dente 26 com restauração concluída, 16 e 36 com t
             <g>
               <rect x={x} y={y} width={TOOTH_W} height={TOOTH_H} rx="7" fill={s.fill} stroke={s.stroke} stroke-width="1.2" stroke-dasharray={s.dash} />
               {state === "planned" && <rect x={x + 7} y={y + 10} width="8" height="9" rx="2" fill="#ecba7c" />}
+              {state === "in_progress" && <rect x={x + 7} y={y + 10} width="8" height="9" rx="2" fill="#a86a2f" />}
               {state === "completed" && (
                 <path d={`M${x + 6.5} ${y + 15.5}l3 3 6-6.5`} stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
               )}

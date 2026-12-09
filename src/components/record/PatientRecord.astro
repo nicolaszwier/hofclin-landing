@@ -94,7 +94,7 @@ const areaTag = {
         <div class="rec-pane-main">
           <div class="rec-face grid grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] items-center gap-5">
             <FaceogramChart class="rec-face-chart" />
-            <ul class="flex flex-col gap-2">
+            <ul class="rec-doses flex flex-col gap-2">
               {
                 faceDoses.map((row) => (
                   <li class="flex items-center justify-between gap-2 rounded-lg bg-cream px-3 py-2 text-[13px]">
@@ -211,6 +211,14 @@ const areaTag = {
 </style>
 
 <style is:global>
+  /* Phones, both specialties: each pane keeps its chart, legend and meta line (which already sums the list), and
+     drops its detail list: procedures by tooth, doses by region, products with lot and expiry. The history below still
+     proves one record. Picking one specialty, or a wider screen, brings the lists back. */
+  @media (max-width: 639px) {
+    [data-practice-root]:has(input[name="pratica"][value="both"]:checked) :is(.rec-pane-side, .rec-doses) {
+      display: none;
+    }
+  }
   /* Phones, both specialties: the history keeps the two latest visits plus the shared anamnese row,
      the one proof that both specialties live in one record, so the record stays near two screens. */
   @media (max-width: 639px) {

@@ -61,5 +61,6 @@ export const historyEntries: { date: string; area: Area; title: string; detail: 
   { date: "02/10", area: "hof", title: "Toxina botulínica · frontal, glabela, periorbital", detail: "42 U · lote TB-48213 · reconstituída em 02/10" },
   { date: "18/09", area: "hof", title: "Ácido hialurônico · malar E/D e lábios", detail: "2 ml · lotes HA-55187 e HA-55120 · foto do rótulo anexada" },
   { date: "04/09", area: "odonto", title: "Avaliação e plano de tratamento", detail: "Canal no 16, resinas no 26 e no 36" },
+  { date: "04/09", area: "hof", title: "Avaliação e plano de harmonização", detail: "Toxina no terço superior, ácido hialurônico em malar e lábios" },
   { date: "04/09", area: "shared", title: "Anamnese assinada no tablet", detail: "Versão 3 · vale para odontologia e harmonização" },
 ];

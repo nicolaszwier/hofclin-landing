@@ -8,7 +8,7 @@ import SecuritySection from "../components/home/SecuritySection.astro";
 import PricingSection from "../components/PricingSection.astro";
 import FaqSection from "../components/FaqSection.astro";
 import FinalCta from "../components/FinalCta.astro";
-import { faqJsonLd, homeFaq, homeFaqLead } from "../content/faq";
+import { faqJsonLd, homeFaq, homeFaqGroups, homeFaqLead } from "../content/faq";
 import { softwareApplicationJsonLd } from "../content/structured-data";
 ---
 
@@ -26,7 +26,7 @@ import { softwareApplicationJsonLd } from "../content/structured-data";
     <FinanceSection />
     <SecuritySection />
     <PricingSection />
-    <FaqSection items={homeFaq} lead={homeFaqLead} />
+    <FaqSection items={homeFaq} groups={homeFaqGroups} lead={homeFaqLead} />
     <div class="pt-20 md:pt-28">
       <FinalCta>
         <Fragment slot="title">

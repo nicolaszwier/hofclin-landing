@@ -139,6 +139,8 @@ const options = [
     cursor: pointer;
   }
   .seg-option :global(.seg-icon) {
+    /* Never squeezed: at 320 the nowrap label used to crush the tooth to 0px while the face kept 18px. */
+    flex-shrink: 0;
     color: var(--color-sand-deep);
     transition: color 200ms ease;
   }

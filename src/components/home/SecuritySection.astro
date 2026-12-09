@@ -6,7 +6,8 @@ import SectionHeading from "../SectionHeading.astro";
  * Only claims the product can prove today — the defensible wording from
  * odonto-web/docs/research/termos-de-uso-privacidade-lgpd-saas.md §5.3.
  */
-const items: { icon: IconName; title: string; text: string }[] = [
+/** `hofText` is shown when the practice switch says Harmonização, where the visitor often works alone. */
+const items: { icon: IconName; title: string; text: string; hofText?: string }[] = [
   {
     icon: "lock",
     title: "Arquivos clínicos criptografados",
@@ -26,6 +27,8 @@ const items: { icon: IconName; title: string; text: string }[] = [
     icon: "users",
     title: "Cada um vê o que precisa",
     text: "O dentista vê os pacientes que atende, e a secretária só abre o prontuário clínico com permissão do administrador.",
+    hofText:
+      "Se você atende sozinho, só você entra na clínica. Se chamar alguém para a recepção, a secretária só abre o prontuário clínico com a sua permissão.",
   },
 ];
 ---
@@ -48,7 +51,14 @@ const items: { icon: IconName; title: string; text: string }[] = [
               <Icon name={item.icon} size={20} class="mt-0.5 shrink-0 text-sand-deep" />
               {item.title}
             </dt>
-            <dd class="text-pretty text-charcoal">{item.text}</dd>
+            {item.hofText ? (
+              <dd class="text-pretty text-charcoal">
+                <span data-show="both odonto">{item.text}</span>
+                <span data-show="hof">{item.hofText}</span>
+              </dd>
+            ) : (
+              <dd class="text-pretty text-charcoal">{item.text}</dd>
+            )}
           </div>
         ))
       }
